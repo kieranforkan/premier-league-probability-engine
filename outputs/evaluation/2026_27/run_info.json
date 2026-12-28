@@ -1,11 +1,11 @@
 {
-  "GeneratedUTC": "2026-12-28T12:32:11+00:00",
+  "GeneratedUTC": "2026-12-28T12:32:43+00:00",
   "ReportDate": "2026-12-28",
   "MatchesPlayed": 170,
   "MatchesInSeason": 380,
   "LatestMatch": "2026-12-27 19:00:00",
-  "ProspectiveForecastsIssued": 20,
-  "ProspectiveForecastsAwaitingResult": 0,
+  "ProspectiveForecastsIssued": 30,
+  "ProspectiveForecastsAwaitingResult": 10,
   "MissedFixtures": [],
   "SupersededForecasts": 0,
   "UnscheduledFixtures": [],
@@ -26,8 +26,8 @@
     "FixturesWithAnyChange": 63
   },
   "Integrity": {
-    "ForecastsInLog": 0,
-    "LastRowHash": "0000000000000000000000000000000000000000000000000000000000000000",
-    "ProtectedFiles": 20
+    "ForecastsInLog": 10,
+    "LastRowHash": "655be97dd71a3c6b6a47332e485b83a91ce86f2def5227624b742b347a03a6a4",
+    "ProtectedFiles": 21
   }
 }

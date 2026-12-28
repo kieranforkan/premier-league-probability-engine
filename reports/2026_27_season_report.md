@@ -4,7 +4,7 @@
 
 The model remains frozen, with all remaining fixtures evaluated prospectively throughout the 2026/27 season. Forecasts are recorded before kick-off, with performance assessed weekly against historical benchmarks and bookmaker closing probabilities.
 
-This report asks how much of the closing market's accuracy a frozen, interpretable model can match using public results alone. 170 of 380 matches have been evaluated: 20 prospectively and 150 retrospectively. 20 prospective forecasts have been issued in total.
+This report asks how much of the closing market's accuracy a frozen, interpretable model can match using public results alone. 170 of 380 matches have been evaluated: 20 prospectively and 150 retrospectively. 30 prospective forecasts have been issued in total, of which 10 await a result.
 
 ## Key findings
 

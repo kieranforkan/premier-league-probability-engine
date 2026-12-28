@@ -9,6 +9,7 @@
   "outputs/forecasts/2026_27/opening_round_market_snapshot_2026_08_09.csv": "ca2b82165671c95214b1f06ab8dc82e930f2d2e79a2680d7b65d8d770a42d940",
   "outputs/forecasts/2026_27/opening_round_model_market_comparison.csv": "bab10685d5234b6a5456f8c4b1d3bb32a6830e84be329efaa645488582177d06",
   "outputs/forecasts/2026_27/opening_round_outcome_disagreements.csv": "f844e854b602e44fea24ee0d1a6c7ecfe131a3d7c754cd67e5002e94186f089d",
+  "outputs/forecasts/2026_27/prospective/features_20261228T123241Z.csv": "f28976c65e640dc79c9b7b6c967d4f8f1f54fae18574a0e3a3bae65614f488bc",
   "outputs/forecasts/2026_27/retrospective_forecasts_20261228T122636Z.csv": "2c9f445a54e574110d34c5a2f58a2aa168f60db7e481191fe17708e5088df549",
   "outputs/production_model/historical_data_update_2025_26.json": "15fb9411b1222c538ef78136d6bef6e2f46d322300620f27c0fd81f07af14ab1",
   "outputs/production_model/production_artifact_hashes.json": "54f050c00596ab04a76ce4cecfda9814de68e4b55635923ac8c5756c1d3e20e4",
