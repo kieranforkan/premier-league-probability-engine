@@ -6,7 +6,7 @@ The project combines Elo ratings, recent team performance, venue-specific form, 
 
 The final production model was trained on **4,180 Premier League fixtures across 11 seasons**, from 2015–16 through 2025–26, and is now being used prospectively for the **2026–27 Premier League season**.
 
-> **Current status:** Production model frozen and 2026–27 forecasting pipeline operational.
+> **Current status:** Production model frozen since August 2026. The 2026–27 evaluation is in progress: see the [season report](reports/2026_27_season_report.md).
 
 ---
 
@@ -30,6 +30,32 @@ Users can explore upcoming fixtures and view:
 `https://premier-league-probability-engine.streamlit.app/`
 
 The app uses a Premier-League-inspired visual identity with deep purple, green and off-white styling while remaining an independent project.
+
+---
+
+<!-- season-results:start -->
+# 2026–27 Season Evaluation
+
+The model remains frozen, with all remaining fixtures evaluated prospectively throughout the 2026/27 season. Forecasts are recorded before kick-off, with performance assessed weekly against historical benchmarks and bookmaker closing probabilities.
+
+170 of 380 matches evaluated, to 27 December 2026. Mean log loss, lower is better:
+
+| Evaluation | Matches | Model | Historical rates | With closing odds | Model | Closing market |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Prospective** | 20 | 1.000 | 1.037 | 20 | 1.000 | 0.976 |
+| **Retrospective** | 150 | 1.040 | 1.097 | 140 | 1.039 | 1.038 |
+| **Combined** | 170 | 1.036 | 1.090 | 160 | 1.034 | 1.031 |
+
+- **Against historical rates (combined season).** The model's log loss is 0.054 lower than that of historical home, draw and away rates (95% interval −0.098 to −0.008), and the interval excludes zero.
+- **Against the closing market (combined season).** The model's log loss is 0.003 higher than that of the closing market (95% interval −0.024 to +0.033), a difference this sample cannot distinguish from zero.
+- **Prospective record.** 20 forecasts have been scored. Their log loss is 1.000, against 0.976 for the closing market on 20 matches. The interval for the difference runs from −0.078 to +0.114, so the sample is too small to support a conclusion.
+- **Calibration.** Draws account for 29.4% of matches, against an average forecast of 23.3% and a historical rate of 23.7%. Average forecasts for every outcome lie within the 95% interval for its observed frequency.
+- **Recent form.** Over the latest 50 matches with closing odds the model's log loss is 1.019, ahead of the market's 1.045. Rolling figures are descriptive and are not evidence of a change in performance.
+
+![Cumulative log loss](outputs/evaluation/2026_27/figures/cumulative_log_loss.png)
+
+Prospective forecasts were issued before kick-off. Retrospective forecasts were generated afterwards from information available before each match, and are not predictions. Full results are in the [season report](reports/2026_27_season_report.md), and the rules are in the [evaluation protocol](docs/evaluation_protocol_2026_27.md).
+<!-- season-results:end -->
 
 ---
 
@@ -793,16 +819,25 @@ premier-league-probability-engine/
 │   ├── 02_feature_engineering.ipynb
 │   ├── ...
 │   ├── 10_production_refit.ipynb
-│   └── 11_2026_27_forecasts.ipynb
+│   ├── 11_2026_27_forecasts.ipynb
+│   └── 12_2026_27_season_evaluation.ipynb
 │
 ├── outputs/
+│   ├── evaluation/
+│   │   └── 2026_27/
 │   ├── forecasts/
 │   │   └── 2026_27/
 │   └── tables/
 │
 ├── models/
 │
-├── requirements-streamlit.txt
+├── reports/
+│   └── 2026_27_season_report.md
+│
+├── docs/
+├── src/
+├── tests/
+├── requirements-evaluation.txt
 ├── README.md
 └── .gitignore
 ```
@@ -816,7 +851,7 @@ The notebooks document the research and validation process, while the production
 Clone the repository:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/premier-league-probability-engine.git
+git clone https://github.com/kieranforkan/premier-league-probability-engine.git
 ```
 
 Move into the project:
@@ -830,7 +865,7 @@ Create and activate a virtual environment if required.
 Then install the Streamlit dependencies:
 
 ```bash
-python -m pip install -r requirements-streamlit.txt
+python -m pip install -r app/requirements.txt
 ```
 
 Run the application:
@@ -960,6 +995,18 @@ Some of these effects may indirectly appear through team performance and Elo rat
 
 ---
 
+### Regularisation selected on a walk-forward season
+
+The regularisation strengths were chosen on 2023–24, which is also one of the five walk-forward test seasons. The historical log loss of 0.9850 may therefore be slightly optimistic. No 2026–27 result was used in selection.
+
+---
+
+### Imputed early-season inputs
+
+Missing form values are filled with training medians, which pulls forecasts in the first ten matchweeks towards an average club.
+
+---
+
 ### Newly promoted teams
 
 Clubs with limited or no recent Premier League history have less directly comparable historical information.
@@ -984,19 +1031,16 @@ Managerial changes, tactical changes, rule changes and transfer activity can cau
 
 # Future Work
 
-The most important next stage is **prospective evaluation during the 2026–27 season**.
+The most important current stage is **prospective evaluation during the 2026–27 season**, reported in the [season report](reports/2026_27_season_report.md).
 
-Planned analysis includes:
+The end-of-season report will examine:
 
-- Recording every pre-match forecast
-- Measuring live log loss
-- Measuring Brier score
-- Monitoring calibration
-- Comparing model and market forecasts
-- Evaluating performance by confidence category
-- Evaluating promoted teams separately
-- Tracking model-market disagreement over time
-- Testing whether apparent historical patterns persist out of sample
+- Predictive performance against an information-rich market
+- Statistical significance of performance differences
+- Probability calibration
+- Model robustness and market efficiency
+- Differences between retrospective and prospective performance
+- Evidence for or against a genuine predictive advantage
 
 Possible future modelling extensions include:
 
@@ -1051,7 +1095,7 @@ MMath Mathematics, University of Sheffield
 
 Quantitative modelling · probability · financial mathematics
 
-GitHub: `ADD_GITHUB_PROFILE_URL`
+GitHub: [kieranforkan](https://github.com/kieranforkan)
 
 ---
 
@@ -1073,5 +1117,5 @@ GitHub: `ADD_GITHUB_PROFILE_URL`
 ✓ Live-season update runner operational
 ✓ Streamlit interface built
 
-→ Next: prospective 2026–27 evaluation
+→ In progress: prospective 2026–27 evaluation
 ```

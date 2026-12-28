@@ -107,10 +107,18 @@ def publish_current(schedule, results) -> int:
     return len(x)
 
 
-def set_output(**values) -> None:
-    if os.environ.get("GITHUB_OUTPUT"):
-        with open(os.environ["GITHUB_OUTPUT"], "a") as f:
-            f.writelines(f"{k}={v}\n" for k, v in values.items())
+def run(now: datetime, window: float = WINDOW, use_feed: bool = True) -> dict:
+    log.verify()
+    report = refresh(market=False, now=now) if use_feed else {"FixtureFeed": "OK"}
+    feed_ok = report["FixtureFeed"] == "OK"
+    schedule, results = load_schedule(), load_results()
+    fixtures, waiting = due(schedule, results, log.load(), uk_now(now), window if feed_ok else min(window, STALE_ALLOWED))
+    if len(fixtures):
+        issue(fixtures, results, "Current" if feed_ok else "Fixture feed unavailable; last saved records used", now)
+        publish_current(schedule, results)
+    log.verify()
+    urgent = [] if feed_ok else due(schedule, results, log.load(), uk_now(now), 12)[0].FixtureNumber.tolist()
+    return {**report, "Issued": fixtures.FixtureNumber.tolist(), "Waiting": waiting, "AtRisk": urgent}
 
 
 def main() -> None:
@@ -118,23 +126,13 @@ def main() -> None:
     a.add_argument("--window", type=float, default=WINDOW, help="hours before kickoff (default %(default)s)")
     a.add_argument("--no-refresh", action="store_true", help="use the saved records as they stand")
     args = a.parse_args()
-    log.verify()
-    report = {"FixtureFeed": "OK"} if args.no_refresh else refresh(market=False)
-    feed_ok = report["FixtureFeed"] == "OK"
-    now = datetime.now(timezone.utc).replace(microsecond=0)
-    schedule, results = load_schedule(), load_results()
-    window = args.window if feed_ok else min(args.window, STALE_ALLOWED)
-    fixtures, waiting = due(schedule, results, log.load(), uk_now(now), window)
-    if len(fixtures):
-        out = issue(fixtures, results, "Current" if feed_ok else "Fixture feed unavailable; last saved records used", now)
-        publish_current(schedule, results)
-        print(out[["FixtureNumber", "Kickoff", "HomeTeam", "AwayTeam", *XG, *PROBS]].to_string(index=False, float_format="{:.3f}".format))
-    log.verify()
-    urgent = [] if feed_ok else due(schedule, results, log.load(), uk_now(now), 12)[0].FixtureNumber.tolist()
-    print(json.dumps({**report, "Issued": len(fixtures), "Waiting": waiting, "AtRisk": urgent}, indent=2))
-    set_output(issued=len(fixtures))
-    if urgent:
-        raise SystemExit(f"Fixture feed unavailable and forecasts are due within 12 hours: {urgent}")
+    report = run(datetime.now(timezone.utc).replace(microsecond=0), args.window, not args.no_refresh)
+    print(json.dumps(report, indent=2))
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+            f.write(f"issued={len(report['Issued'])}\n")
+    if report["AtRisk"]:
+        raise SystemExit(f"Fixture feed unavailable and forecasts are due within 12 hours: {report['AtRisk']}")
 
 
 if __name__ == "__main__":

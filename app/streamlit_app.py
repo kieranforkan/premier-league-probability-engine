@@ -2,7 +2,9 @@ from __future__ import annotations
 
 from pathlib import Path
 import html
+import json
 
+import altair as alt
 import numpy as np
 import pandas as pd
 import streamlit as st
@@ -20,6 +22,7 @@ FORECAST_DIR = PROJECT_ROOT / "outputs" / "forecasts" / "2026_27"
 CURRENT_FORECAST_PATH = FORECAST_DIR / "current_live_forecasts.csv"
 FINAL_OPENING_PATH = FORECAST_DIR / "opening_round_final_forecast_table.csv"
 DEMO_PATH = APP_DIR / "demo_forecasts.csv"
+EVALUATION_DIR = PROJECT_ROOT / "outputs" / "evaluation" / "2026_27"
 
 PURPLE = "#37003C"
 PURPLE_2 = "#5B1465"
@@ -135,9 +138,14 @@ st.markdown(
 
 
 @st.cache_data(show_spinner=False)
+def _read_csv(path_string: str, modified: float) -> pd.DataFrame:
+    return pd.read_csv(path_string, low_memory=False)
+
+
 def read_csv_if_exists(path_string: str) -> pd.DataFrame | None:
+    """Cached until the file itself changes, so new forecasts appear without a restart."""
     path = Path(path_string)
-    return pd.read_csv(path, low_memory=False) if path.is_file() else None
+    return _read_csv(path_string, path.stat().st_mtime) if path.is_file() else None
 
 
 def load_forecasts() -> tuple[pd.DataFrame, str]:
@@ -160,7 +168,7 @@ def load_forecasts() -> tuple[pd.DataFrame, str]:
                 "MarketFavourite", "TotalVariationDistance", "PrimaryWatchlist",
                 "LongshotSensitive", "ModalScoreline",
             ]
-            extras = [c for c in extras if c in rich.columns]
+            extras = [c for c in extras if c in rich.columns and c not in selected.columns]
             if extras:
                 selected = selected.merge(rich[keys + extras], on=keys, how="left")
 
@@ -269,7 +277,7 @@ def render_footer():
 
 
 def fixtures_page():
-    st.markdown('''<div class="hero"><div class="hero-kicker">2026–27 · Probability Engine</div><div class="hero-title">See the match.<br>See the probabilities.</div><div class="hero-copy">A live Premier League forecasting model translating expected goals, team form and pre-match information into easy-to-read win, draw and loss probabilities.</div><div class="status-row"><div class="hero-chip"><span class="hero-chip-dot"></span> Frozen production model</div><div class="hero-chip">70 pre-match predictors</div><div class="hero-chip">Independent Poisson forecasts</div></div></div>''', unsafe_allow_html=True)
+    st.markdown('''<div class="hero"><div class="hero-kicker">2026–27 · Probability Engine</div><div class="hero-title">See the match.<br>See the probabilities.</div><div class="hero-copy">A frozen Premier League forecasting model translating expected goals, team form and pre-match information into easy-to-read win, draw and loss probabilities. Every forecast is recorded before kick-off.</div><div class="status-row"><div class="hero-chip"><span class="hero-chip-dot"></span> Frozen production model</div><div class="hero-chip">70 pre-match predictors</div><div class="hero-chip">Independent Poisson forecasts</div></div></div>''', unsafe_allow_html=True)
 
     c1,c2,c3 = st.columns([1.4,1,1])
     teams = ["All clubs"] + sorted(set(FORECASTS.OfficialHomeTeam) | set(FORECASTS.OfficialAwayTeam))
@@ -287,8 +295,10 @@ def fixtures_page():
     else:
         filtered = filtered.assign(_fav=filtered[["Probability_H","Probability_D","Probability_A"]].max(axis=1)).sort_values("_fav", ascending=False)
 
-    st.markdown('<div class="section-kicker">Upcoming fixtures</div>', unsafe_allow_html=True)
-    st.subheader(f"{len(filtered)} modelled fixtures")
+    now = pd.Timestamp.now(tz="Europe/London").tz_localize(None)
+    upcoming = "Kickoff" in filtered.columns and bool((filtered.Kickoff > now).any())
+    st.markdown(f'<div class="section-kicker">{"Upcoming fixtures" if upcoming else "Latest recorded forecasts"}</div>', unsafe_allow_html=True)
+    st.subheader(f"{len(filtered)} modelled fixture{'' if len(filtered) == 1 else 's'}")
     rows = list(filtered.iterrows())
     if not rows:
         st.info("No fixtures match the current filters.")
@@ -298,7 +308,9 @@ def fixtures_page():
             if i+j < len(rows):
                 idx,row = rows[i+j]
                 with cols[j]: render_fixture_card(row, f"{idx}_{i}_{j}")
-    st.caption(f"Data loaded from: {DATA_SOURCE_NAME}")
+    if "ForecastGeneratedUTC" in FORECASTS.columns:
+        issued = pd.to_datetime(FORECASTS.ForecastGeneratedUTC, utc=True, format="ISO8601").max().tz_convert("Europe/London")
+        st.caption(f"Latest forecast recorded {issued.day} {issued:%B %Y, %H:%M} UK time. Forecasts are recorded about 24 hours before kick-off.")
     render_footer()
 
 
@@ -354,6 +366,91 @@ def match_analysis_page():
     with st.expander("Technical details"):
         st.write("Separate Poisson regressions estimate expected home and away goals. Those rates generate scoreline probabilities from 0–0 through 10–10, which are aggregated into H / D / A probabilities.")
         st.write("The model uses 70 pre-match predictors covering Elo, recent form, venue form, rest, congestion, season progress and league-table state.")
+    render_footer()
+
+
+MODEL_COLOUR, MARKET_COLOUR, HISTORICAL_COLOUR = "#7b2d8e", "#00935a", "#8a8590"
+SERIES = alt.Scale(domain=["Model", "Closing market", "Historical rates"], range=[MODEL_COLOUR, MARKET_COLOUR, HISTORICAL_COLOUR])
+
+
+def evaluation_table(name: str) -> pd.DataFrame | None:
+    return read_csv_if_exists(str(EVALUATION_DIR / f"{name}.csv"))
+
+
+def loss_chart(run: pd.DataFrame, prefix: str, first: int):
+    names = {f"{prefix}Model": "Model", f"{prefix}Closing": "Closing market", f"{prefix}Historical": "Historical rates"}
+    d = run.loc[run.Match >= first, ["Match", "Evaluation", *names]].rename(columns=names)
+    long = d.melt(["Match", "Evaluation"], var_name="Forecaster", value_name="Log loss").dropna()
+    base = alt.Chart(long).encode(
+        x=alt.X("Match:Q", title="Matches with closing odds, in kick-off order", axis=alt.Axis(grid=False)),
+        y=alt.Y("Log loss:Q", scale=alt.Scale(zero=False), title="Log loss (lower is better)"),
+        color=alt.Color("Forecaster:N", scale=SERIES, legend=alt.Legend(orient="top", title=None)))
+    near = alt.selection_point(nearest=True, on="pointerover", fields=["Match"], empty=False)
+    points = base.mark_circle(size=70).encode(
+        opacity=alt.condition(near, alt.value(1), alt.value(0)),
+        tooltip=["Match:Q", "Evaluation:N", "Forecaster:N", alt.Tooltip("Log loss:Q", format=".3f")]).add_params(near)
+    return (base.mark_line(strokeWidth=2.2) + points).properties(height=330)
+
+
+def season_page():
+    st.markdown('<div class="section-kicker">2026–27 evaluation</div>', unsafe_allow_html=True)
+    st.title("How the frozen model is performing")
+    summary, run, bins = evaluation_table("summary"), evaluation_table("running_performance"), evaluation_table("calibration")
+    info_path = EVALUATION_DIR / "run_info.json"
+    if summary is None or run is None or bins is None or not info_path.is_file():
+        st.info("Season results are not available yet.")
+        render_footer()
+        return
+    info = json.loads(info_path.read_text(encoding="utf-8"))
+    latest = pd.Timestamp(info["LatestMatch"])
+    st.write("The model remains frozen, with all remaining fixtures evaluated prospectively throughout the 2026/27 season. Forecasts are recorded "
+             "before kick-off, with performance assessed weekly against historical benchmarks and bookmaker closing probabilities.")
+    st.caption(f"{info['MatchesPlayed']} of {info['MatchesInSeason']} matches evaluated, to {latest.day} {latest:%B %Y}.")
+
+    choice = st.radio("Evaluation", ["Combined", "Prospective", "Retrospective"], horizontal=True)
+    r = summary.set_index("Set").loc[choice]
+    st.caption({"Prospective": "Issued before kick-off and scored exactly as issued.",
+                "Retrospective": "Generated afterwards from information available before each match. These are not predictions.",
+                "Combined": "Prospective and retrospective forecasts together. Most of the season so far is retrospective."
+                if summary.set_index("Set").loc["Retrospective", "Matches"] > summary.set_index("Set").loc["Prospective", "Matches"]
+                else "Prospective and retrospective forecasts together."}[choice])
+    a, b, c, d = st.columns(4)
+    a.metric("Matches", int(r.Matches))
+    b.metric("Model log loss", f"{r.LL_Model:.3f}")
+    c.metric("Historical rates", f"{r.LL_Historical:.3f}")
+    d.metric(f"Closing market ({int(r.Matches_Closing)} matches)", f"{r.LL_Closing:.3f}")
+    week = pd.notna(r.get("Gap_Closing_WeekLow"))
+    lo, hi = (r.Gap_Closing_WeekLow, r.Gap_Closing_WeekHigh) if week else (r.Gap_Closing_Low, r.Gap_Closing_High)
+    separated = "The interval excludes zero." if lo > 0 or hi < 0 else "The interval includes zero, so this sample does not separate the two."
+    st.markdown(f'''<div class="market-box"><strong>Against the closing market, on the same matches</strong><br><br>Model {r.LL_ModelOnClosing:.3f}, market {r.LL_Closing:.3f}: a difference of {r.Gap_Closing:+.3f}, with a 95% interval from {lo:+.3f} to {hi:+.3f}. {separated}</div>''', unsafe_allow_html=True)
+
+    st.divider(); st.subheader("Cumulative log loss")
+    st.altair_chart(loss_chart(run, "Cumulative", 10), use_container_width=True)
+    prospective = int((run.Evaluation == "Prospective").sum())
+    st.caption(f"{prospective} prospective and {len(run) - prospective} retrospective forecasts. Hover over a line to see which. Starts at match 10.")
+    if run.RollingModel.notna().any():
+        st.subheader("Rolling 50-match log loss")
+        st.altair_chart(loss_chart(run, "Rolling", 50), use_container_width=True)
+
+    st.subheader("Calibration")
+    x = bins[(bins.Set == choice) & (bins.Forecaster == "Model") & (bins.Count >= 5)]
+    axis = lambda t: dict(title=t, scale=alt.Scale(domain=[0, 1]), axis=alt.Axis(format="%"))
+    base = alt.Chart(x).encode(x=alt.X("MeanForecast:Q", **axis("Forecast probability")))
+    diagonal = alt.Chart(pd.DataFrame({"v": [0, 1]})).mark_line(strokeDash=[5, 4], color="#b9b2bd").encode(x="v:Q", y="v:Q")
+    bars = base.mark_rule(color=MODEL_COLOUR, strokeWidth=2, opacity=.45).encode(y=alt.Y("Low:Q", **axis("Observed frequency")), y2="High:Q")
+    dots = base.mark_circle(color=MODEL_COLOUR, opacity=1).encode(
+        y="ObservedRate:Q", size=alt.Size("Count:Q", legend=None, scale=alt.Scale(range=[60, 420])),
+        tooltip=["Bin:N", "Count:Q", alt.Tooltip("MeanForecast:Q", format=".1%"), alt.Tooltip("ObservedRate:Q", format=".1%")])
+    st.altair_chart((diagonal + bars + dots).properties(height=360), use_container_width=True)
+    st.caption("Points on the diagonal are perfectly calibrated. Vertical lines are 95% intervals. Bins with fewer than five forecasts are left out.")
+
+    with st.expander("All figures"):
+        shown = {"Matches": "Matches", "LL_Model": "Log loss, model", "LL_Historical": "Log loss, historical rates", "Brier_Model": "Brier score, model",
+                 "Hit_Model": "Accuracy, model", "Matches_Closing": "Matches with closing odds", "LL_ModelOnClosing": "Log loss, model (same matches)",
+                 "LL_Closing": "Log loss, closing market", "Brier_Closing": "Brier score, closing market", "Hit_Closing": "Accuracy, closing market"}
+        t = summary.set_index("Set")[list(shown)].rename(columns=shown).T
+        st.dataframe(t.apply(lambda row: row.map(lambda v: f"{v:.0f}" if "atches" in row.name[:7] else f"{v:.3f}"), axis=1), use_container_width=True)
+    st.markdown("[Full season report](https://github.com/kieranforkan/premier-league-probability-engine/blob/main/reports/2026_27_season_report.md)")
     render_footer()
 
 
@@ -413,8 +510,9 @@ def about_page():
 
 FIXTURES_PAGE = st.Page(fixtures_page, title="Fixtures", icon="⚽", default=True)
 MATCH_PAGE = st.Page(match_analysis_page, title="Match Analysis", icon="🔎")
+SEASON_PAGE = st.Page(season_page, title="Season Results", icon="📈")
 MODEL_PAGE = st.Page(model_page, title="The Model", icon="🧠")
 ABOUT_PAGE = st.Page(about_page, title="About", icon="ℹ️")
 
-page = st.navigation([FIXTURES_PAGE, MATCH_PAGE, MODEL_PAGE, ABOUT_PAGE], position="top")
+page = st.navigation([FIXTURES_PAGE, MATCH_PAGE, SEASON_PAGE, MODEL_PAGE, ABOUT_PAGE], position="top")
 page.run()

@@ -1,0 +1,33 @@
+{
+  "GeneratedUTC": "2026-12-28T12:32:11+00:00",
+  "ReportDate": "2026-12-28",
+  "MatchesPlayed": 170,
+  "MatchesInSeason": 380,
+  "LatestMatch": "2026-12-27 19:00:00",
+  "ProspectiveForecastsIssued": 20,
+  "ProspectiveForecastsAwaitingResult": 0,
+  "MissedFixtures": [],
+  "SupersededForecasts": 0,
+  "UnscheduledFixtures": [],
+  "HistoricalRates_HDA": [
+    0.4433014354066986,
+    0.23684210526315788,
+    0.31985645933014356
+  ],
+  "Bootstrap": {
+    "Draws": 10000,
+    "Seed": 42
+  },
+  "HorizonCheck": {
+    "Matches": 150,
+    "LogLossAtKickoffCutoff": 1.0402587570970516,
+    "LogLossAt24HourCutoff": 1.0397835322687796,
+    "LargestProbabilityChange": 0.06936222550356186,
+    "FixturesWithAnyChange": 63
+  },
+  "Integrity": {
+    "ForecastsInLog": 0,
+    "LastRowHash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "ProtectedFiles": 20
+  }
+}
