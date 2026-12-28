@@ -1,0 +1,37 @@
+{
+  "RunUTC": "2026-12-28T11:51:47.312765+00:00",
+  "Reproduce 1-10": {
+    "LargestForecastDifference": 5.551115123125783e-17,
+    "LargestFeatureDifference": 0.0
+  },
+  "Reproduce 11-20": {
+    "LargestForecastDifference": 2.220446049250313e-16,
+    "LargestFeatureDifference": 0.0
+  },
+  "Fixtures tested": 150,
+  "Truncation failures": [],
+  "Scramble failures": [],
+  "Scramble seeds": 5,
+  "Fixtures where the old rule admits results still in play": [
+    112,
+    113,
+    115,
+    120,
+    111,
+    121,
+    122,
+    123,
+    129,
+    137,
+    139
+  ],
+  "Control: fixtures where the scramble test catches the old rule": [
+    112,
+    121,
+    122,
+    123,
+    129,
+    137
+  ],
+  "Status": "PASS"
+}
