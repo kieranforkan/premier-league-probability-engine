@@ -29,7 +29,7 @@ def main(path=ROOT / "outputs" / "evaluation" / "2026_27" / "running_log_loss.pn
     ax.set_xlim(0.5, n + 0.5)
     top = ax.get_ylim()[1]
     ax.text(live / 2 + 0.5, top - 0.008, f"LIVE\n{live}", ha="center", va="top", color=INK, fontsize=15, fontweight="bold", linespacing=1.25)
-    ax.text(live + 4, top - 0.008, f"REPLAY\n{n - live}, made on 28 December", ha="left", va="top", color=INK, fontsize=15, fontweight="bold", linespacing=1.25)
+    ax.text(live + 4, top - 0.008, f"REPLAY\n{n - live}", ha="left", va="top", color=INK, fontsize=15, fontweight="bold", linespacing=1.25)
     ends = sorted(((d[k].iloc[-1], name, c) for k, name, c in SERIES))
     ys = [e[0] for e in ends]
     gap = 0.036
