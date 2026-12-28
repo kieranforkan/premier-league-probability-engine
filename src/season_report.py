@@ -52,7 +52,7 @@ def verdict(r, b, benchmark):
     size = f"The model's log loss is {num(abs(g))} {side} than {benchmark} (95% interval {num(lo, sign=True)} to {num(hi, sign=True)})"
     if pd.isna(lo) or lo <= 0 <= hi:
         return f"{size}, a difference this sample cannot distinguish from zero."
-    return f"{size}, and the interval excludes zero."
+    return f"{size}. The interval excludes zero, which is a preliminary finding until the end-of-season test."
 
 
 class Results:
@@ -63,6 +63,7 @@ class Results:
         self.cohorts, self.splits, self.weeks = read("cohorts"), read("splits"), read("weekly_performance")
         self.run, self.calls, self.outcomes, self.history = (read(n) for n in (
             "running_performance", "best_and_worst_calls", "outcome_calibration", "weekly_history"))
+        self.scored = read("scored_fixtures")
 
 
 def headline_table(x):
@@ -204,7 +205,8 @@ def limitations(x):
     closing = x.sets["Combined"]
     lacking = closing["Matches"] - int(closing["Matches_Closing"])
     if lacking:
-        out.insert(1, f"{lacking} of the {closing['Matches']} matches do not yet have closing odds and are left out of market comparisons.")
+        numbers = ", ".join(map(str, sorted(x.scored[x.scored.LL_Closing.isna()].FixtureNumber)))
+        out.insert(1, f"{lacking} of the {closing['Matches']} matches do not yet have closing odds and are left out of market comparisons: fixture numbers {numbers}.")
     if not closing.get("Matches_Opening"):
         out.append("Opening-market prices have not yet been added, so only the closing-market comparison is shown.")
     return "\n".join(f"- {t}" for t in out)
@@ -277,7 +279,7 @@ A calibrated forecaster's 30% outcomes happen about 30% of the time.
 
 ## Method
 
-The evaluation rules are set out in the [evaluation protocol](../docs/evaluation_protocol_2026_27.md). The checks for look-ahead bias are described in the [methodology audit](../docs/methodology_audit_2026_27.md). All scored forecasts are in [`scored_fixtures.csv`](../outputs/evaluation/2026_27/scored_fixtures.csv).
+The evaluation rules are set out in the [evaluation protocol](../docs/evaluation_protocol_2026_27.md). They include the tests for look-ahead bias. All scored forecasts are in [`scored_fixtures.csv`](../outputs/evaluation/2026_27/scored_fixtures.csv).
 """
 
 

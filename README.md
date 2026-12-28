@@ -46,7 +46,7 @@ The model remains frozen, with all remaining fixtures evaluated prospectively th
 | **Retrospective** | 150 | 1.040 | 1.097 | 140 | 1.039 | 1.038 |
 | **Combined** | 170 | 1.036 | 1.090 | 160 | 1.034 | 1.031 |
 
-- **Against historical rates (combined season).** The model's log loss is 0.054 lower than that of historical home, draw and away rates (95% interval −0.098 to −0.008), and the interval excludes zero.
+- **Against historical rates (combined season).** The model's log loss is 0.054 lower than that of historical home, draw and away rates (95% interval −0.098 to −0.008). The interval excludes zero, which is a preliminary finding until the end-of-season test.
 - **Against the closing market (combined season).** The model's log loss is 0.003 higher than that of the closing market (95% interval −0.024 to +0.033), a difference this sample cannot distinguish from zero.
 - **Prospective record.** 20 forecasts have been scored. Their log loss is 1.000, against 0.976 for the closing market on 20 matches. The interval for the difference runs from −0.078 to +0.114, so the sample is too small to support a conclusion.
 - **Calibration.** Draws account for 29.4% of matches, against an average forecast of 23.3% and a historical rate of 23.7%. Average forecasts for every outcome lie within the 95% interval for its observed frequency.

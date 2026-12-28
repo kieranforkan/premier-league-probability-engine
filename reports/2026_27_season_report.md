@@ -8,7 +8,7 @@ This report asks how much of the closing market's accuracy a frozen, interpretab
 
 ## Key findings
 
-- **Against historical rates (combined season).** The model's log loss is 0.054 lower than that of historical home, draw and away rates (95% interval −0.098 to −0.008), and the interval excludes zero.
+- **Against historical rates (combined season).** The model's log loss is 0.054 lower than that of historical home, draw and away rates (95% interval −0.098 to −0.008). The interval excludes zero, which is a preliminary finding until the end-of-season test.
 - **Against the closing market (combined season).** The model's log loss is 0.003 higher than that of the closing market (95% interval −0.024 to +0.033), a difference this sample cannot distinguish from zero.
 - **Prospective record.** 20 forecasts have been scored. Their log loss is 1.000, against 0.976 for the closing market on 20 matches. The interval for the difference runs from −0.078 to +0.114, so the sample is too small to support a conclusion.
 - **Calibration.** Draws account for 29.4% of matches, against an average forecast of 23.3% and a historical rate of 23.7%. Average forecasts for every outcome lie within the 95% interval for its observed frequency.
@@ -129,7 +129,7 @@ A calibrated forecaster's 30% outcomes happen about 30% of the time.
 ## Limitations
 
 - Only 20 of the 170 evaluated forecasts are prospective. Most of the evidence is retrospective.
-- 10 of the 170 matches do not yet have closing odds and are left out of market comparisons.
+- 10 of the 170 matches do not yet have closing odds and are left out of market comparisons: fixture numbers 161, 162, 163, 164, 165, 166, 167, 168, 169, 170.
 - Prospective forecasts use information available about a day before kick-off, retrospective ones information available 150 minutes before. Moving the retrospective cut-off back 24 hours changes log loss from 1.0403 to 1.0398, so the two are broadly comparable.
 - Closing odds can reflect line-ups and other late information that the model does not have.
 - The model has no direct information on injuries, transfers, managers, or cup and European fixtures.
@@ -141,4 +141,4 @@ A calibrated forecaster's 30% outcomes happen about 30% of the time.
 
 ## Method
 
-The evaluation rules are set out in the [evaluation protocol](../docs/evaluation_protocol_2026_27.md). The checks for look-ahead bias are described in the [methodology audit](../docs/methodology_audit_2026_27.md). All scored forecasts are in [`scored_fixtures.csv`](../outputs/evaluation/2026_27/scored_fixtures.csv).
+The evaluation rules are set out in the [evaluation protocol](../docs/evaluation_protocol_2026_27.md). They include the tests for look-ahead bias. All scored forecasts are in [`scored_fixtures.csv`](../outputs/evaluation/2026_27/scored_fixtures.csv).

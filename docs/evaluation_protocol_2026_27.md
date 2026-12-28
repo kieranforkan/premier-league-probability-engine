@@ -62,6 +62,7 @@ Derived measures:
 
 ## 8. Postponed, rescheduled and missed fixtures
 
+- Prospective status is always checked against the actual kick-off time: the forecast must have been issued before it.
 - A forecast stays valid if the match kicks off within 24 hours of the time it was issued for. A later or earlier rearrangement requires a new forecast. The old one stays in the log and is not scored.
 - A postponed match with no new date is not forecast until one is confirmed.
 - A match that kicks off without a valid forecast is recorded as missed. Any forecast made for it afterwards is retrospective.
@@ -73,7 +74,8 @@ Derived measures:
 - A two-sided paired t-test is reported alongside.
 - **Primary end-of-season test:** model against closing market, all prospective forecasts with closing odds, using the matchweek interval.
 - **Secondary:** model against historical rates, and both comparisons on the combined season.
-- Figures are examined every week, so an interval that happens to exclude zero in one week is weaker evidence than it appears. Weekly results are descriptive. The confirmatory test is run once, at the end of the season.
+- Figures are examined every week, so an interval that happens to exclude zero in one week is weaker evidence than it appears. Weekly results are descriptive, and a significant weekly result is preliminary, not confirmatory. The confirmatory test is run once, at the end of the season.
+- The final report goes ahead even if some closing odds are still unavailable. The market comparison then uses the matches that have them, and the report states how many are missing and which.
 - The market is described as beaten only if the primary interval lies wholly below zero.
 
 ## 10. Rolling performance and robustness
