@@ -63,8 +63,8 @@ Over all 170 matches the model scored 1.0355, against 1.0900 for the baseline. T
 - **Overconfidence.** Over the same period, the model's strongest probabilities were somewhat too high.
 - **Historical figure.** The 0.9850 walk-forward log loss is mildly optimistic, because some of those seasons also informed model choices. It was also measured with slightly different home-goals settings from the deployed model.
 - **Missing inputs.** The model does not use line-ups, injuries, transfers, cup matches or shot data.
-- **Timestamps.** The first 20 forecasts are dated by repository commits. From 29 December 2026 the recording system adds GitHub run logs and a hash-chained record.
+- **Timestamps.** The first 20 forecasts are dated by repository commits. From 28 December 2026 every forecast is also kept in a hash-chained record.
 
 ## Ongoing evaluation
 
-See [`prospective_evaluation.md`](prospective_evaluation.md) and the [weekly updates](weekly_updates/).
+See the [season report](../reports/2026_27_season_report.md), [`prospective_evaluation.md`](prospective_evaluation.md) and the [weekly updates](weekly_updates/).

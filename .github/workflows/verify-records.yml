@@ -13,7 +13,7 @@ jobs:
         with: {fetch-depth: 0}
       - uses: actions/setup-python@v5
         with: {python-version: "3.13"}
-      - run: pip install -r prospective/requirements.txt pytest
+      - run: pip install -r requirements-evaluation.txt
       - run: python prospective/run.py verify --against ${{ github.event.pull_request.base.sha || github.event.before || 'HEAD~1' }}
       - run: python -m pytest tests -q
       - name: Check the live feeds

@@ -1,10 +1,34 @@
 {
-  "BaselineRates_HDA": [
+  "GeneratedUTC": "2026-12-28T12:53:50+00:00",
+  "ReportDate": "2026-12-28",
+  "MatchesPlayed": 170,
+  "MatchesInSeason": 380,
+  "LatestMatch": "2026-12-27 19:00:00",
+  "ProspectiveForecastsIssued": 30,
+  "ProspectiveForecastsAwaitingResult": 10,
+  "MissedFixtures": [],
+  "SupersededForecasts": [],
+  "UnscheduledFixtures": [],
+  "HistoricalRates_HDA": [
     0.4433014354066986,
     0.23684210526315788,
     0.31985645933014356
   ],
-  "BootstrapDraws": 10000,
-  "Seed": 42,
-  "ReplayFile": "replay_forecasts_20261228T115225Z.csv"
+  "Bootstrap": {
+    "Draws": 10000,
+    "Seed": 42
+  },
+  "HorizonCheck": {
+    "Matches": 150,
+    "LogLossAtKickoffCutoff": 1.0402587570970514,
+    "LogLossAt24HourCutoff": 1.0397835322687796,
+    "LargestProbabilityChange": 0.06936222550356186,
+    "FixturesWithAnyChange": 63
+  },
+  "RecordHeads": {
+    "live": "c55079ed340d83619e244210aab7fbb0a12d8a0f2d9e3a03a3eee73d8a321cb1",
+    "replay": "1a11dd8981931db6ff061e3bf26a9643ea27db42ca4fe8ebc0a7b7c7b93cca5f",
+    "experimental": "0000000000000000000000000000000000000000000000000000000000000000",
+    "odds": "0000000000000000000000000000000000000000000000000000000000000000"
+  }
 }

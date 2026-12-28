@@ -3,8 +3,9 @@
 A script port of notebook 11, section 11. The model, imputer, scaler, features
 and Elo settings are loaded or copied unchanged. One rule differs from the
 notebook: a result counts as known only if its kickoff was at least
-KNOWN_AFTER (150 minutes) before the target kickoff. The notebook used
-"ActualKickoff < kickoff".
+KNOWN_AFTER (150 minutes) before the data cut-off. The notebook used
+"ActualKickoff < kickoff". The cut-off is the target kickoff for retrospective
+forecasts and the moment of issue for prospective ones.
 
 Nothing in this module writes to disk.
 """
@@ -27,8 +28,11 @@ EVALUATION = ROOT / "outputs" / "evaluation" / "2026_27"
 HISTORY = ROOT / "data" / "raw" / "premier_league_goal_targets_2015_16_to_2025_26.csv"
 ORIGINAL_SCHEDULE = ROOT / "data" / "raw" / "premier_league_fixtures_2026_27_official.csv"
 REFRESHED_SCHEDULE = ROOT / "data" / "raw" / "premier_league_fixtures_2026_27_refreshed_20261228.csv"
+CURRENT_SCHEDULE = ROOT / "prospective" / "schedule_latest.csv"
 LEDGER = ROOT / "data" / "raw" / "premier_league_results_2026_27.csv"
+MARKET_ODDS = ROOT / "data" / "raw" / "premier_league_market_odds_2026_27.csv"
 CLOSING_ODDS = ROOT / "data" / "raw" / "premier_league_closing_odds_2026_27.csv"
+SOURCES = ROOT / "data" / "raw" / "sources_2026_27"
 
 INITIAL_ELO, ELO_K, ELO_HOME_ADVANTAGE, ELO_SCALE = 1500.0, 20.0, 50.0, 400.0
 KNOWN_AFTER = pd.Timedelta(minutes=150)
@@ -111,6 +115,18 @@ def load_results(path: Path = LEDGER) -> pd.DataFrame:
     return r.sort_values(["ActualKickoff", "FixtureNumber"], kind="mergesort").reset_index(drop=True)
 
 
+def current_schedule() -> pd.DataFrame:
+    """The latest kickoffs from the fixture feed. Kickoff is UK time and missing for a postponed match with no date."""
+    names = pd.read_csv(ORIGINAL_SCHEDULE)[["FixtureNumber", "Season", "OfficialHomeTeam", "OfficialAwayTeam", "HomeTeam", "AwayTeam"]]
+    latest = pd.read_csv(CURRENT_SCHEDULE)
+    s = names.merge(latest[["FixtureNumber", "KickoffUTC"]], on="FixtureNumber", validate="one_to_one")
+    assert len(s) == 380
+    s["KickoffUTC"] = pd.to_datetime(s.KickoffUTC, utc=True, format="ISO8601")
+    s["Kickoff"] = s.KickoffUTC.dt.tz_convert("Europe/London").dt.tz_localize(None)
+    s["Matchweek"] = (s.FixtureNumber - 1) // 10 + 1
+    return s
+
+
 def outcome(home_goals, away_goals) -> np.ndarray:
     h, a = np.asarray(home_goals), np.asarray(away_goals)
     return np.select([h > a, h == a], ["H", "D"], default="A")
@@ -162,12 +178,13 @@ class Engine:
     start_elo: dict
     known_after: pd.Timedelta = KNOWN_AFTER
 
-    def known(self, kickoff: pd.Timestamp) -> pd.DataFrame:
+    def known(self, cutoff: pd.Timestamp) -> pd.DataFrame:
         """The only gate through which results reach any feature."""
-        return self.results[self.results.ActualKickoff <= kickoff - self.known_after]
+        return self.results[self.results.ActualKickoff <= cutoff - self.known_after]
 
-    def build(self, home: str, away: str, kickoff: pd.Timestamp) -> dict:
-        known = self.known(kickoff)
+    def build(self, home: str, away: str, kickoff: pd.Timestamp, as_of: pd.Timestamp | None = None) -> dict:
+        """Features for one fixture. as_of is the data cut-off; it can never be later than kickoff."""
+        known = self.known(kickoff if as_of is None else min(as_of, kickoff))
         ratings = dict(self.start_elo)
         log = {t: [] for t in self.teams}
         for r in known.itertuples(index=False):
@@ -232,14 +249,19 @@ class Engine:
         })
         return f
 
-    def feature_table(self, fixtures: pd.DataFrame, columns: list) -> pd.DataFrame:
+    def feature_table(self, fixtures: pd.DataFrame, columns: list, as_of=None) -> pd.DataFrame:
+        """as_of: None for the kickoff itself, a timestamp, or a function of kickoff."""
         rows = []
         for x in fixtures.itertuples(index=False):
-            f = self.build(x.HomeTeam, x.AwayTeam, x.Kickoff)
+            cutoff = as_of(x.Kickoff) if callable(as_of) else as_of
+            cutoff = x.Kickoff if cutoff is None else min(cutoff, x.Kickoff)
+            f = self.build(x.HomeTeam, x.AwayTeam, x.Kickoff, cutoff)
             assert set(f) == set(columns), set(f) ^ set(columns)
+            known = self.known(cutoff)
             rows.append({"FixtureNumber": x.FixtureNumber, "Kickoff": x.Kickoff,
-                         "KnowledgeCutoff": x.Kickoff - self.known_after,
-                         "ResultsAvailableBeforeFixture": len(self.known(x.Kickoff)),
+                         "KnowledgeCutoff": cutoff - self.known_after,
+                         "ResultsAvailableBeforeFixture": len(known),
+                         "LatestResultUsed": known.ActualKickoff.max() if len(known) else pd.NaT,
                          **{c: f[c] for c in columns}})
         return pd.DataFrame(rows)
 
@@ -247,3 +269,39 @@ class Engine:
 def make_engine(results: pd.DataFrame, known_after: pd.Timedelta = KNOWN_AFTER) -> Engine:
     s = pd.read_csv(ORIGINAL_SCHEDULE)
     return Engine(results, sorted(set(s.HomeTeam) | set(s.AwayTeam)), historical_elo(), known_after)
+
+
+# ---------------------------------------------------------------- forecasts
+def confidence(row) -> str:
+    """Presentation categories from notebook 11."""
+    p = sorted(row[c] for c in PROBS)
+    if p[2] >= 0.60 and p[2] - p[1] >= 0.25:
+        return "Strong"
+    return "Moderate" if p[2] >= 0.45 and p[2] - p[1] >= 0.12 else "Low"
+
+
+def forecast(fixtures: pd.DataFrame, engine: Engine, model: FrozenModel, as_of=None):
+    """Return (forecast table, 70-feature table) for the given fixtures."""
+    fixtures = fixtures.reset_index(drop=True)
+    feats = engine.feature_table(fixtures, model.features, as_of)
+    out = pd.concat([fixtures[["FixtureNumber", "Season", "Kickoff", "OfficialHomeTeam", "OfficialAwayTeam",
+                               "HomeTeam", "AwayTeam"]],
+                     feats[["KnowledgeCutoff", "ResultsAvailableBeforeFixture", "LatestResultUsed"]],
+                     model.predict(feats)], axis=1)
+    p = out[PROBS].to_numpy()
+    out["MostLikelyOutcome"] = [("H", "D", "A")[i] for i in p.argmax(axis=1)]
+    out["MostLikelyOutcomeProbability"] = p.max(axis=1)
+    out["ModelFavourite"] = [r.OfficialHomeTeam if r.MostLikelyOutcome == "H" else
+                             r.OfficialAwayTeam if r.MostLikelyOutcome == "A" else "Draw" for r in out.itertuples()]
+    out["Confidence"] = out.apply(confidence, axis=1)
+    out["MissingFeaturesImputed"] = feats[model.features].isna().sum(axis=1)
+    return out, feats[model.features]
+
+
+def sha256_file(path: Path) -> str:
+    """Hash with line endings normalised, so the value is the same on every platform."""
+    return _sha256(Path(path).read_bytes().replace(b"\r\n", b"\n"))
+
+
+def bundle_sha256() -> str:
+    return _sha256((PRODUCTION / "production_model_bundle.joblib").read_bytes())

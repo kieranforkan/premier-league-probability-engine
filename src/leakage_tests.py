@@ -1,4 +1,8 @@
-"""Prove the replay cannot see the future. Exits with an error if any test fails."""
+"""Test that no forecast can see a result it should not know. Exits with an error if any test fails.
+
+The truncation and scramble tests run twice: with the cut-off at kickoff, as in
+the retrospective evaluation, and 24 hours earlier, as in the prospective one.
+"""
 import json
 from datetime import datetime, timezone
 
@@ -6,7 +10,7 @@ import numpy as np
 import pandas as pd
 
 from season_engine import (EVALUATION, FORECASTS, ORIGINAL_SCHEDULE, PROBS, XG, FrozenModel, load_results,
-                           load_schedule, make_engine, outcome)
+                           current_schedule, load_schedule, make_engine, outcome)
 
 SEEDS = 5
 OLD_RULE = pd.Timedelta(seconds=1)  # equivalent to "ActualKickoff < kickoff"
@@ -50,11 +54,19 @@ def main():
         assert err < 1e-8
         report[f"Reproduce {label}"] = out
 
-    schedule = load_schedule()
-    targets = schedule[(schedule.KickoffStatus == "Played") & (schedule.FixtureNumber > 20)]
+    actual = results.set_index("FixtureNumber").ActualKickoff
+    targets = current_schedule()[["FixtureNumber", "HomeTeam", "AwayTeam"]]
+    targets = targets[targets.FixtureNumber.isin(actual.index) & (targets.FixtureNumber > 20)]
+    targets = targets.assign(Kickoff=targets.FixtureNumber.map(actual)).sort_values(["Kickoff", "FixtureNumber"])
     full, old = make_engine(results), make_engine(results, OLD_RULE)
-    trunc_fail, scramble_fail, control, affected = [], [], [], []
+    trunc_fail, scramble_fail, control, affected, day_fail = [], [], [], [], []
     for x in targets.itertuples(index=False):
+        issue = x.Kickoff - pd.Timedelta(hours=24)
+        early = list(full.build(x.HomeTeam, x.AwayTeam, x.Kickoff, issue).values())
+        hidden = results.ActualKickoff > issue - full.known_after
+        for ledger in [results[~hidden], *(scrambled(results, hidden, np.random.default_rng([99, s, x.FixtureNumber])) for s in range(SEEDS))]:
+            if not same(early, list(make_engine_cached(full, ledger).build(x.HomeTeam, x.AwayTeam, x.Kickoff, issue).values())):
+                day_fail.append(x.FixtureNumber)
         args = (x.HomeTeam, x.AwayTeam, x.Kickoff)
         base = list(full.build(*args).values())
         unknown = results.ActualKickoff > x.Kickoff - full.known_after
@@ -76,9 +88,10 @@ def main():
     report["Truncation failures"] = trunc_fail
     report["Scramble failures"] = sorted(set(scramble_fail))
     report["Scramble seeds"] = SEEDS
+    report["24-hour cut-off failures"] = sorted(set(day_fail))
     report["Fixtures where the old rule admits results the 150-minute rule excludes"] = affected
     report["Control: fixtures where the scramble test catches the old rule"] = control
-    ok = not trunc_fail and not scramble_fail and bool(control) and set(control) <= set(affected)
+    ok = not trunc_fail and not scramble_fail and not day_fail and bool(control) and set(control) <= set(affected)
     report["Status"] = "PASS" if ok else "FAIL"
     EVALUATION.mkdir(parents=True, exist_ok=True)
     (EVALUATION / "leakage_test_report.json").write_text(json.dumps(report, indent=2) + "\n")

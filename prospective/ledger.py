@@ -6,12 +6,13 @@ EXPERIMENTAL forecasts are kept in separate files.
 """
 import hashlib
 import json
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 RECORDS = Path(__file__).resolve().parent / "records"
 KINDS = ("live", "replay", "experimental", "odds")
 GENESIS = "0" * 64
+SAME_KICKOFF = timedelta(hours=24)  # a match moved further than this needs a new forecast
 
 
 class LedgerError(Exception):
@@ -27,6 +28,16 @@ def utc(text: str) -> datetime:
     if t.tzinfo is None:
         raise LedgerError(f"Timestamp has no time zone: {text}")
     return t.astimezone(timezone.utc)
+
+
+def covers(record: dict, kickoff: datetime) -> bool:
+    """True if the forecast was made before this kickoff, and for a kickoff no more than 24 hours away from it."""
+    return utc(record["generated_utc"]) < kickoff and abs(utc(record["kickoff_utc"]) - kickoff) <= SAME_KICKOFF
+
+
+def of_record(records: list, fixture: int, kickoff: datetime, model_id: str) -> dict | None:
+    """The forecast that counts for a match: the first one recorded for that kickoff."""
+    return next((r for r in records if r["fixture"] == fixture and r["model_id"] == model_id and covers(r, kickoff)), None)
 
 
 class Ledger:
@@ -69,10 +80,11 @@ class Ledger:
             raise LedgerError("A forecast made at or after kickoff is a replay, not a live forecast")
         if made > now:
             raise LedgerError("Generation time is in the future")
-        if now >= kickoff and not r.get("imported_from"):
+        if now >= kickoff:
             raise LedgerError("Kickoff has passed: this can only be recorded as a replay")
-        if any(p["fixture"] == r["fixture"] and p["model_id"] == r["model_id"] for p in past):
-            raise LedgerError(f"Fixture {r['fixture']} already has a live forecast. The first one stands")
+        if any(p["fixture"] == r["fixture"] and p["model_id"] == r["model_id"]
+               and abs(utc(p["kickoff_utc"]) - kickoff) <= SAME_KICKOFF for p in past):
+            raise LedgerError(f"Fixture {r['fixture']} already has a live forecast for this kickoff. The first one stands")
         p = r["probabilities"]
         if set(p) != {"H", "D", "A"} or abs(sum(p.values()) - 1) > 1e-9 or min(p.values()) <= 0:
             raise LedgerError("Probabilities must be positive and sum to 1")

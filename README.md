@@ -6,7 +6,7 @@ The project combines Elo ratings, recent team performance, venue-specific form, 
 
 The final production model was trained on **4,180 Premier League fixtures across 11 seasons**, from 2015–16 through 2025–26, and is now being used prospectively for the **2026–27 Premier League season**.
 
-> **Current status (28 December 2026):** Frozen model, 170 of 380 matches evaluated: 20 prospective forecasts and 150 retrospective replays. The model beats a simple historical baseline. It has been close to the closing market so far this season, but has not been shown to match it, and longer tests favour the market. Forecasts are now recorded before kick-off each round. See the [validation summary](docs/validation_summary.md) and [weekly updates](docs/weekly_updates/).
+> **Current status:** The model has been frozen since August 2026, and the 2026–27 evaluation is in progress. It beats a simple historical baseline. It has not been shown to match the closing market, and longer tests favour the market. See the [season report](reports/2026_27_season_report.md) and [validation summary](docs/validation_summary.md).
 
 ---
 
@@ -676,22 +676,29 @@ There is **no automatic in-season model refitting**.
 
 ---
 
-# 2026–27 Results So Far
+<!-- season-results:start -->
+# 2026–27 Season Evaluation
 
-Matches played up to 27 December 2026. Lower log loss is better.
+The model remains frozen, with all remaining fixtures evaluated prospectively throughout the 2026/27 season. Forecasts are recorded before kick-off, with performance assessed weekly against historical benchmarks and bookmaker closing probabilities.
 
-| Set | Matches | Model | Historical rates | With closing odds | Model | Market |
-|---|---:|---:|---:|---:|---:|---:|
-| **Prospective** (fixtures 1–20) | 20 | 1.0002 | 1.0368 | 20 | 1.0002 | **0.9759** |
-| **Retrospective** (fixtures 21–170) | 150 | 1.0403 | 1.0971 | 140 | 1.0386 | **1.0384** |
-| **Combined** | 170 | 1.0355 | 1.0900 | 160 | 1.0338 | **1.0306** |
+170 of 380 matches evaluated, to 27 December 2026. Mean log loss, lower is better:
 
-- Prospective forecasts were saved before kick-off. Retrospective forecasts are a chronological backtest of the same frozen model, generated on 28 December 2026.
-- The model beats historical rates by 0.054 (95% interval 0.007 to 0.101).
-- The market leads by 0.003 (95% interval: market 0.032 ahead to model 0.027 ahead). This sample cannot separate them, and that is not evidence that they are equal. Over the previous six seasons the same design trailed the market by about 0.032.
-- Look-ahead tests on all 150 retrospective forecasts found no leakage.
+| Evaluation | Matches | Model | Historical rates | With closing odds | Model | Closing market |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Prospective** | 20 | 1.000 | 1.037 | 20 | 1.000 | 0.976 |
+| **Retrospective** | 150 | 1.040 | 1.097 | 140 | 1.039 | 1.038 |
+| **Combined** | 170 | 1.036 | 1.090 | 160 | 1.034 | 1.031 |
 
-Method, tests and limitations: [validation summary](docs/validation_summary.md). Ongoing work: [prospective evaluation](docs/prospective_evaluation.md).
+- **Against historical rates (combined season).** The model's log loss is 0.054 lower than that of historical home, draw and away rates (95% interval −0.098 to −0.008). The interval excludes zero, which is a preliminary finding until the end-of-season test.
+- **Against the closing market (combined season).** The model's log loss is 0.003 higher than that of the closing market (95% interval −0.024 to +0.033), a difference this sample cannot distinguish from zero.
+- **Prospective record.** 20 forecasts have been scored. Their log loss is 1.000, against 0.976 for the closing market on 20 matches. The interval for the difference runs from −0.078 to +0.114, so the sample is too small to support a conclusion.
+- **Calibration.** Draws account for 29.4% of matches, against an average forecast of 23.3% and a historical rate of 23.7%. Average forecasts for every outcome lie within the 95% interval for its observed frequency.
+- **Recent form.** Over the latest 50 matches with closing odds the model's log loss is 1.019, ahead of the market's 1.045. Rolling figures are descriptive and are not evidence of a change in performance.
+
+![Cumulative log loss](outputs/evaluation/2026_27/figures/cumulative_log_loss.png)
+
+Prospective forecasts were issued before kick-off. Retrospective forecasts were generated afterwards from information available before each match, and are not predictions. Full results are in the [season report](reports/2026_27_season_report.md), the rules are in [prospective evaluation](docs/prospective_evaluation.md), and the tests and limitations are in the [validation summary](docs/validation_summary.md).
+<!-- season-results:end -->
 
 ---
 
@@ -813,7 +820,7 @@ premier-league-probability-engine/
 │   ├── ...
 │   ├── 10_production_refit.ipynb
 │   ├── 11_2026_27_forecasts.ipynb
-│   └── 12_2026_27_mid_season_evaluation.ipynb
+│   └── 12_2026_27_season_evaluation.ipynb
 │
 ├── outputs/
 │   ├── forecasts/
@@ -822,10 +829,14 @@ premier-league-probability-engine/
 │
 ├── models/
 │
+├── reports/
+│   └── 2026_27_season_report.md
+│
 ├── docs/
 ├── prospective/
 ├── src/
 ├── tests/
+├── assets/
 │
 ├── streamlit_app.py
 ├── README.md
@@ -1009,19 +1020,14 @@ Managerial changes, tactical changes, rule changes and transfer activity can cau
 
 # Future Work
 
-The most important next stage is **prospective evaluation during the 2026–27 season**.
+The current stage is **prospective evaluation during the 2026–27 season**, set out in [prospective evaluation](docs/prospective_evaluation.md). The end-of-season report will examine:
 
-Planned analysis includes:
-
-- Recording every pre-match forecast
-- Measuring live log loss
-- Measuring Brier score
-- Monitoring calibration
-- Comparing model and market forecasts
-- Evaluating performance by confidence category
-- Evaluating promoted teams separately
-- Tracking model-market disagreement over time
-- Testing whether apparent historical patterns persist out of sample
+- Predictive performance against an information-rich market
+- Statistical significance of performance differences
+- Probability calibration
+- Model robustness and market efficiency
+- Differences between retrospective and prospective performance
+- Evidence for or against a genuine predictive advantage
 
 Possible future modelling extensions include:
 
@@ -1098,7 +1104,5 @@ GitHub: [kieranforkan](https://github.com/kieranforkan)
 ✓ Live-season update runner operational
 ✓ Streamlit interface built
 
-✓ First 2026–27 evaluation complete (170 of 380 matches)
-
-→ Next: live forecasts for every remaining round
+→ In progress: prospective 2026–27 evaluation
 ```
