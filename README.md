@@ -6,7 +6,7 @@ The project combines Elo ratings, recent team performance, venue-specific form, 
 
 The final production model was trained on **4,180 Premier League fixtures across 11 seasons**, from 2015–16 through 2025–26, and is now being used prospectively for the **2026–27 Premier League season**.
 
-> **Current status (28 December 2026):** Production model still frozen. 170 of 380 matches scored: 20 forecast live before kickoff, 150 replayed afterwards using only information available at the time. Log loss is 1.0355, against 1.0900 for historical home/draw/away rates. On the 160 matches with closing odds, the market is slightly ahead (1.0306 against 1.0338). See [notebook 12](notebooks/12_2026_27_mid_season_evaluation.ipynb).
+> **Current status (28 December 2026):** Frozen model, 170 of 380 matches evaluated: 20 prospective forecasts and 150 retrospective replays. The model beats a simple historical baseline. It has been close to the closing market so far this season, but has not been shown to match it, and longer tests favour the market. Forecasts are now recorded before kick-off each round. See the [validation summary](docs/validation_summary.md) and [weekly updates](docs/weekly_updates/).
 
 ---
 
@@ -682,16 +682,16 @@ Matches played up to 27 December 2026. Lower log loss is better.
 
 | Set | Matches | Model | Historical rates | With closing odds | Model | Market |
 |---|---:|---:|---:|---:|---:|---:|
-| **LIVE** (fixtures 1–20) | 20 | 1.0002 | 1.0368 | 20 | 1.0002 | **0.9759** |
-| **REPLAY** (fixtures 21–170) | 150 | 1.0403 | 1.0971 | 140 | 1.0386 | **1.0384** |
+| **Prospective** (fixtures 1–20) | 20 | 1.0002 | 1.0368 | 20 | 1.0002 | **0.9759** |
+| **Retrospective** (fixtures 21–170) | 150 | 1.0403 | 1.0971 | 140 | 1.0386 | **1.0384** |
 | **Combined** | 170 | 1.0355 | 1.0900 | 160 | 1.0338 | **1.0306** |
 
-- **LIVE** forecasts were saved before kickoff and are scored exactly as issued. **REPLAY** forecasts were generated on 28 December 2026 and are not live predictions.
-- The model beats historical rates by 0.054 (95% interval 0.007 to 0.101). On the live matches alone, the interval includes zero.
-- The market leads by 0.003 (95% interval from 0.032 ahead to 0.026 behind), which this sample cannot separate from a tie.
-- A result counts as known only if it kicked off at least 150 minutes before the match being forecast. Truncation and scramble tests on all 150 replays found no leakage.
+- Prospective forecasts were saved before kick-off. Retrospective forecasts are a chronological backtest of the same frozen model, generated on 28 December 2026.
+- The model beats historical rates by 0.054 (95% interval 0.007 to 0.101).
+- The market leads by 0.003 (95% interval: market 0.032 ahead to model 0.027 ahead). This sample cannot separate them, and that is not evidence that they are equal. Over the previous six seasons the same design trailed the market by about 0.032.
+- Look-ahead tests on all 150 retrospective forecasts found no leakage.
 
-The method was fixed in [docs/evaluation_protocol_2026_27.md](docs/evaluation_protocol_2026_27.md) before scoring. Full results and limitations are in [notebook 12](notebooks/12_2026_27_mid_season_evaluation.ipynb).
+Method, tests and limitations: [validation summary](docs/validation_summary.md). Ongoing work: [prospective evaluation](docs/prospective_evaluation.md).
 
 ---
 
@@ -822,7 +822,12 @@ premier-league-probability-engine/
 │
 ├── models/
 │
-├── requirements-streamlit.txt
+├── docs/
+├── prospective/
+├── src/
+├── tests/
+│
+├── streamlit_app.py
 ├── README.md
 └── .gitignore
 ```
@@ -850,7 +855,7 @@ Create and activate a virtual environment if required.
 Then install the Streamlit dependencies:
 
 ```bash
-python -m pip install -r requirements-streamlit.txt
+python -m pip install -r app/requirements.txt
 ```
 
 Run the application:
@@ -955,7 +960,7 @@ This allows its prospective performance to be evaluated cleanly.
 
 The current model deliberately remains relatively structured and interpretable.
 
-Potential limitations include:
+The points that matter most for interpreting the results are in the [validation summary](docs/validation_summary.md#material-limitations). Structural limitations include:
 
 ### Independent goal assumption
 
@@ -1071,7 +1076,7 @@ MMath Mathematics, University of Sheffield
 
 Quantitative modelling · probability · financial mathematics
 
-GitHub: `ADD_GITHUB_PROFILE_URL`
+GitHub: [kieranforkan](https://github.com/kieranforkan)
 
 ---
 

@@ -1,0 +1,22 @@
+{
+  "reference": {
+    "model_id": "reference-2026-27-v1",
+    "artefact": "outputs/production_model/production_model_bundle.joblib",
+    "sha256": "2841f4fdafd99c64ecf13d88448191d182bdd9997036f009c51083e609f50a24",
+    "artefact_version": "production-refit-2026-27-v1",
+    "family": "Independent Poisson regression",
+    "features": 70,
+    "home_model": "alpha 0, 55-column full-rank basis, newton-cholesky",
+    "away_model": "alpha 0.001, 70 columns, lbfgs",
+    "training": "4,180 matches, 2015-16 to 2025-26, last match 24 May 2026",
+    "elo": {
+      "start": 1500,
+      "k": 20,
+      "home_advantage": 50
+    },
+    "result_known_after_minutes": 150,
+    "status": "frozen for 2026-27"
+  },
+  "experimental": [],
+  "rule": "New models get a new model_id and are recorded in experimental.jsonl. They are scored beside the reference model, never in place of it."
+}
