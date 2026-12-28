@@ -109,10 +109,10 @@ def main():
         "ReplayFile": sorted(FORECASTS.glob("replay_forecasts_*.csv"))[-1].name}, indent=2) + "\n")
     pd.set_option("display.width", 200)
     print("Baseline H/D/A:", rates.round(4))
-    print(summary.set_index("Set").T.to_string(float_format="%.4f"))
-    print(split.set_index("Split").T.to_string(float_format="%.4f"))
-    print(cal[cal.Set == "COMBINED"].to_string(index=False, float_format="%.3f"))
-    print(calls.to_string(index=False, float_format="%.3f"))
+    print(summary.set_index("Set").T.to_string(float_format="{:.4f}".format))
+    print(split.set_index("Split").T.to_string(float_format="{:.4f}".format))
+    print(cal[cal.Set == "COMBINED"].to_string(index=False, float_format="{:.3f}".format))
+    print(calls.to_string(index=False, float_format="{:.3f}".format))
 
 
 if __name__ == "__main__":
