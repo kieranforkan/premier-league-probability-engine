@@ -6,7 +6,7 @@ The project combines Elo ratings, recent team performance, venue-specific form, 
 
 The final production model was trained on **4,180 Premier League fixtures across 11 seasons**, from 2015–16 through 2025–26, and is now being used prospectively for the **2026–27 Premier League season**.
 
-> **Current status:** Production model frozen and 2026–27 forecasting pipeline operational.
+> **Current status (28 December 2026):** Production model still frozen. 170 of 380 matches scored: 20 forecast live before kickoff, 150 replayed afterwards using only information available at the time. Log loss is 1.0355, against 1.0900 for historical home/draw/away rates. On the 160 matches with closing odds, the market is slightly ahead (1.0306 against 1.0338). See [notebook 12](notebooks/12_2026_27_mid_season_evaluation.ipynb).
 
 ---
 
@@ -676,6 +676,25 @@ There is **no automatic in-season model refitting**.
 
 ---
 
+# 2026–27 Results So Far
+
+Matches played up to 27 December 2026. Lower log loss is better.
+
+| Set | Matches | Model | Historical rates | With closing odds | Model | Market |
+|---|---:|---:|---:|---:|---:|---:|
+| **LIVE** (fixtures 1–20) | 20 | 1.0002 | 1.0368 | 20 | 1.0002 | **0.9759** |
+| **REPLAY** (fixtures 21–170) | 150 | 1.0403 | 1.0971 | 140 | 1.0386 | **1.0384** |
+| **Combined** | 170 | 1.0355 | 1.0900 | 160 | 1.0338 | **1.0306** |
+
+- **LIVE** forecasts were saved before kickoff and are scored exactly as issued. **REPLAY** forecasts were generated on 28 December 2026 and are not live predictions.
+- The model beats historical rates by 0.054 (95% interval 0.007 to 0.101). On the live matches alone, the interval includes zero.
+- The market leads by 0.003 (95% interval from 0.032 ahead to 0.026 behind), which this sample cannot separate from a tie.
+- A result counts as known only if it kicked off at least 150 minutes before the match being forecast. Truncation and scramble tests on all 150 replays found no leakage.
+
+The method was fixed in [docs/evaluation_protocol_2026_27.md](docs/evaluation_protocol_2026_27.md) before scoring. Full results and limitations are in [notebook 12](notebooks/12_2026_27_mid_season_evaluation.ipynb).
+
+---
+
 # Why Future Fixtures Cannot All Be Forecast Immediately
 
 Some predictors are dynamic.
@@ -793,7 +812,8 @@ premier-league-probability-engine/
 │   ├── 02_feature_engineering.ipynb
 │   ├── ...
 │   ├── 10_production_refit.ipynb
-│   └── 11_2026_27_forecasts.ipynb
+│   ├── 11_2026_27_forecasts.ipynb
+│   └── 12_2026_27_mid_season_evaluation.ipynb
 │
 ├── outputs/
 │   ├── forecasts/
@@ -816,7 +836,7 @@ The notebooks document the research and validation process, while the production
 Clone the repository:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/premier-league-probability-engine.git
+git clone https://github.com/kieranforkan/premier-league-probability-engine.git
 ```
 
 Move into the project:
@@ -1073,5 +1093,7 @@ GitHub: `ADD_GITHUB_PROFILE_URL`
 ✓ Live-season update runner operational
 ✓ Streamlit interface built
 
-→ Next: prospective 2026–27 evaluation
+✓ First 2026–27 evaluation complete (170 of 380 matches)
+
+→ Next: live forecasts for every remaining round
 ```

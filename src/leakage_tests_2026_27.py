@@ -76,7 +76,7 @@ def main():
     report["Truncation failures"] = trunc_fail
     report["Scramble failures"] = sorted(set(scramble_fail))
     report["Scramble seeds"] = SEEDS
-    report["Fixtures where the old rule admits results still in play"] = affected
+    report["Fixtures where the old rule admits results the 150-minute rule excludes"] = affected
     report["Control: fixtures where the scramble test catches the old rule"] = control
     ok = not trunc_fail and not scramble_fail and bool(control) and set(control) <= set(affected)
     report["Status"] = "PASS" if ok else "FAIL"
