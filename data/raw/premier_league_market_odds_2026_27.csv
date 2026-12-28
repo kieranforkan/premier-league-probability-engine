@@ -1,0 +1,161 @@
+FixtureNumber,HomeTeam,AwayTeam,AvgH,AvgD,AvgA,AvgCH,AvgCD,AvgCA
+1,Arsenal,Coventry,1.19,6.77,14.19,1.2,6.72,14.0
+2,Hull,Man United,8.37,4.93,1.36,8.49,5.11,1.34
+3,Everton,Crystal Palace,2.23,3.4,3.24,2.32,3.36,3.05
+4,Ipswich,Sunderland,2.69,3.29,2.6,2.83,3.22,2.52
+5,Nott'm Forest,Leeds,2.27,3.35,3.1,2.45,3.2,2.94
+6,Brentford,Tottenham,2.48,3.58,2.69,1.99,3.71,3.39
+7,Brighton,Aston Villa,2.19,3.54,3.08,2.07,3.41,3.52
+8,Man City,Bournemouth,1.45,4.72,5.93,1.44,4.78,6.36
+9,Newcastle,Liverpool,3.57,3.85,1.92,3.66,3.82,1.92
+10,Fulham,Chelsea,3.66,3.76,1.89,3.57,3.5,2.02
+11,Crystal Palace,Man City,4.83,3.95,1.67,4.96,4.13,1.62
+12,Liverpool,Nott'm Forest,1.57,4.39,5.53,1.46,4.7,6.09
+13,Bournemouth,Everton,2.1,3.5,3.41,2.18,3.46,3.24
+14,Coventry,Hull,1.87,3.53,4.19,1.72,3.82,4.72
+15,Tottenham,Newcastle,2.25,3.65,2.88,2.15,3.67,3.06
+16,Chelsea,Brighton,1.82,3.85,3.93,1.83,3.83,3.89
+17,Leeds,Brentford,2.58,3.36,2.67,2.74,3.4,2.48
+18,Sunderland,Fulham,2.39,3.24,2.96,2.22,3.29,3.28
+19,Man United,Ipswich,1.4,4.82,6.94,1.34,5.39,7.68
+20,Aston Villa,Arsenal,5.99,4.11,1.52,6.54,4.41,1.47
+21,Ipswich,Liverpool,5.48,4.8,1.5,4.86,4.34,1.62
+22,Newcastle,Bournemouth,2.1,3.64,3.19,2.12,3.64,3.22
+23,Brentford,Sunderland,1.62,3.9,5.29,1.68,3.86,4.89
+24,Brighton,Leeds,1.98,3.52,3.68,1.94,3.63,3.73
+25,Fulham,Crystal Palace,2.32,3.37,3.03,2.16,3.39,3.35
+26,Man City,Coventry,1.17,7.64,13.85,1.19,7.18,12.96
+27,Nott'm Forest,Tottenham,2.4,3.36,2.86,2.64,3.38,2.61
+28,Hull,Aston Villa,4.04,3.62,1.86,3.92,3.59,1.89
+29,Everton,Man United,3.21,3.54,2.12,3.65,3.82,1.91
+30,Arsenal,Chelsea,1.69,3.8,4.82,1.7,3.85,4.74
+31,Bournemouth,Brentford,2.45,3.58,2.68,2.29,3.59,2.91
+32,Aston Villa,Nott'm Forest,2.22,3.39,3.17,2.22,3.43,3.19
+33,Chelsea,Hull,1.21,6.5,11.92,1.21,6.67,11.96
+34,Crystal Palace,Ipswich,1.84,3.74,3.98,2.1,3.62,3.27
+35,Liverpool,Fulham,1.44,4.85,6.37,1.5,4.58,5.74
+36,Tottenham,Everton,2.02,3.53,3.55,1.98,3.63,3.59
+37,Sunderland,Arsenal,7.36,4.12,1.46,5.89,3.72,1.62
+38,Coventry,Brighton,3.91,3.73,1.85,3.71,3.78,1.91
+39,Man United,Man City,3.08,3.78,2.1,2.95,3.76,2.2
+40,Leeds,Newcastle,2.38,3.45,2.81,2.3,3.46,2.98
+41,Brentford,Chelsea,2.62,3.7,2.48,2.53,3.63,2.58
+42,Tottenham,Aston Villa,1.99,3.59,3.62,1.89,3.77,3.81
+43,Brighton,Arsenal,4.77,3.89,1.68,4.92,3.84,1.68
+44,Everton,Ipswich,1.76,3.79,4.36,1.74,3.85,4.43
+45,Leeds,Crystal Palace,1.74,3.79,4.49,1.66,3.95,4.93
+46,Man City,Sunderland,1.29,5.56,9.39,1.34,5.19,8.5
+47,Newcastle,Hull,1.58,4.26,5.1,1.59,4.29,5.05
+48,Nott'm Forest,Coventry,1.58,4.02,5.54,1.63,3.93,5.21
+49,Bournemouth,Liverpool,3.05,3.78,2.13,3.11,3.66,2.15
+50,Fulham,Man United,3.36,3.71,2.0,3.49,3.74,1.98
+51,Arsenal,Leeds,1.38,4.78,7.89,1.44,4.44,7.02
+52,Aston Villa,Brentford,2.62,3.5,2.54,2.52,3.56,2.61
+53,Chelsea,Bournemouth,1.66,4.21,4.53,1.8,3.93,3.95
+54,Coventry,Newcastle,3.25,3.58,2.08,3.54,3.72,1.97
+55,Crystal Palace,Nott'm Forest,2.59,3.33,2.64,2.77,3.34,2.47
+56,Hull,Everton,3.58,3.4,2.04,4.02,3.36,1.95
+57,Ipswich,Fulham,2.75,3.48,2.42,2.96,3.43,2.33
+58,Liverpool,Man City,2.62,3.64,2.44,3.36,3.69,2.05
+59,Man United,Tottenham,1.69,4.16,4.37,1.68,4.17,4.43
+60,Sunderland,Brighton,2.94,3.47,2.3,2.96,3.34,2.33
+61,Bournemouth,Sunderland,2.04,3.51,3.44,2.05,3.21,3.82
+62,Brentford,Liverpool,2.34,3.62,2.76,2.67,3.58,2.43
+63,Brighton,Crystal Palace,1.53,4.42,5.35,1.42,4.83,6.62
+64,Everton,Chelsea,3.13,3.62,2.12,2.84,3.54,2.32
+65,Fulham,Hull,1.7,3.89,4.51,1.62,4.0,5.01
+66,Leeds,Man United,2.32,3.55,2.82,2.49,3.35,2.76
+67,Man City,Ipswich,1.24,6.47,10.08,1.23,6.72,10.15
+68,Newcastle,Aston Villa,2.22,3.63,2.93,2.14,3.74,3.05
+69,Nott'm Forest,Arsenal,5.59,3.82,1.6,6.55,4.16,1.49
+70,Tottenham,Coventry,1.46,4.55,6.23,1.53,4.47,5.43
+71,Arsenal,Everton,1.43,4.41,7.27,1.34,4.95,8.21
+72,Aston Villa,Man City,4.73,4.26,1.62,4.47,4.5,1.62
+73,Chelsea,Tottenham,1.69,4.12,4.35,1.86,3.87,3.76
+74,Coventry,Fulham,3.04,3.46,2.23,3.29,3.59,2.1
+75,Crystal Palace,Newcastle,2.86,3.58,2.28,2.55,3.47,2.61
+76,Hull,Brentford,4.6,3.92,1.69,4.86,4.03,1.64
+77,Ipswich,Nott'm Forest,3.01,3.44,2.28,3.13,3.41,2.23
+78,Liverpool,Brighton,2.09,3.76,3.13,1.96,3.82,3.45
+79,Man United,Bournemouth,2.1,3.63,3.19,2.4,3.41,2.8
+80,Sunderland,Leeds,3.04,3.21,2.35,2.64,3.12,2.77
+81,Bournemouth,Leeds,2.11,3.38,3.36,2.05,3.42,3.56
+82,Aston Villa,Fulham,1.93,3.7,3.61,1.95,3.67,3.61
+83,Brentford,Nott'm Forest,2.04,3.64,3.36,2.1,3.61,3.26
+84,Chelsea,Man United,1.81,3.88,3.93,2.16,3.63,3.07
+85,Coventry,Sunderland,3.05,3.32,2.28,2.94,3.35,2.34
+86,Hull,Ipswich,2.58,3.39,2.62,2.88,3.38,2.35
+87,Liverpool,Arsenal,2.91,3.4,2.33,2.81,3.53,2.37
+88,Man City,Brighton,1.62,4.37,4.58,1.68,4.1,4.36
+89,Newcastle,Everton,2.28,3.53,2.89,2.14,3.47,3.25
+90,Tottenham,Crystal Palace,1.53,4.35,5.5,1.63,4.13,4.91
+91,Arsenal,Hull,1.15,7.42,16.19,1.14,8.0,17.72
+92,Brighton,Brentford,1.9,3.82,3.59,1.8,3.85,4.09
+93,Crystal Palace,Liverpool,5.15,4.27,1.57,5.43,4.52,1.52
+94,Everton,Coventry,1.67,3.95,4.79,1.66,4.01,4.83
+95,Fulham,Newcastle,2.05,3.63,3.33,1.94,3.81,3.56
+96,Ipswich,Bournemouth,3.72,3.69,1.9,3.43,3.72,1.99
+97,Leeds,Tottenham,2.69,3.33,2.54,2.75,3.33,2.5
+98,Man United,Aston Villa,2.13,3.68,3.07,1.97,3.95,3.31
+99,Nott'm Forest,Man City,4.54,3.94,1.69,5.02,4.1,1.62
+100,Sunderland,Chelsea,3.68,3.6,1.93,3.0,3.43,2.27
+101,Bournemouth,Nott'm Forest,1.93,3.54,3.78,2.04,3.37,3.61
+102,Aston Villa,Sunderland,1.76,3.77,4.34,1.7,3.91,4.6
+103,Brentford,Everton,2.12,3.51,3.26,2.1,3.43,3.41
+104,Chelsea,Leeds,1.87,3.66,3.89,1.95,3.6,3.71
+105,Coventry,Crystal Palace,2.42,3.5,2.73,2.47,3.48,2.72
+106,Hull,Brighton,6.22,4.41,1.48,6.31,4.47,1.48
+107,Liverpool,Man United,1.74,4.14,4.08,1.76,4.12,4.01
+108,Man City,Fulham,1.37,5.13,7.17,1.36,5.3,7.4
+109,Newcastle,Arsenal,5.46,4.12,1.57,6.0,4.38,1.51
+110,Tottenham,Ipswich,1.52,4.42,5.49,1.47,4.67,6.0
+111,Arsenal,Man City,1.97,3.65,3.55,2.03,3.71,3.36
+112,Brighton,Newcastle,1.56,4.4,5.15,1.6,4.31,4.91
+113,Crystal Palace,Hull,1.87,3.69,3.85,1.88,3.66,3.89
+114,Everton,Liverpool,4.33,3.78,1.76,4.37,3.99,1.71
+115,Fulham,Bournemouth,2.73,3.42,2.46,2.8,3.36,2.43
+116,Ipswich,Aston Villa,3.49,3.77,1.96,3.25,3.66,2.09
+117,Leeds,Coventry,1.46,4.44,6.36,1.44,4.42,6.75
+118,Man United,Brentford,2.09,3.7,3.17,2.24,3.68,2.87
+119,Nott'm Forest,Chelsea,2.41,3.34,2.88,2.4,3.47,2.81
+120,Sunderland,Tottenham,3.62,3.36,2.04,3.73,3.43,2.0
+121,Bournemouth,Brighton,2.13,3.53,3.14,2.38,3.45,2.86
+122,Aston Villa,Everton,1.95,3.64,3.59,1.88,3.67,3.9
+123,Brentford,Arsenal,3.76,3.59,1.91,3.55,3.57,2.01
+124,Chelsea,Crystal Palace,1.55,4.33,5.07,1.63,4.29,4.65
+125,Coventry,Ipswich,2.39,3.47,2.82,2.31,3.5,2.92
+126,Hull,Nott'm Forest,3.8,3.48,1.93,4.31,3.57,1.82
+127,Liverpool,Sunderland,1.3,5.51,9.25,1.31,5.51,8.93
+128,Man City,Leeds,1.63,4.14,4.75,1.53,4.37,5.58
+129,Newcastle,Man United,2.26,3.8,2.77,2.34,3.71,2.75
+130,Tottenham,Fulham,1.71,3.79,4.5,1.88,3.48,4.15
+131,Bournemouth,Hull,1.38,4.92,7.28,1.34,4.97,8.56
+132,Aston Villa,Crystal Palace,1.67,4.09,4.58,1.57,4.33,5.33
+133,Brentford,Man City,3.28,3.87,2.0,3.35,3.87,1.98
+134,Chelsea,Liverpool,3.26,3.79,2.03,3.34,3.8,2.01
+135,Everton,Fulham,2.31,3.31,3.02,2.23,3.22,3.26
+136,Leeds,Ipswich,1.44,4.62,6.57,1.42,4.62,7.15
+137,Man United,Coventry,1.52,4.53,5.48,1.6,4.2,5.05
+138,Newcastle,Sunderland,1.76,3.74,4.35,1.72,3.64,4.87
+139,Nott'm Forest,Brighton,2.86,3.38,2.39,3.06,3.27,2.34
+140,Tottenham,Arsenal,3.83,3.46,1.94,3.83,3.54,1.94
+141,Arsenal,Bournemouth,1.58,4.03,5.42,1.59,4.04,5.36
+142,Brighton,Everton,1.69,3.92,4.6,1.72,3.8,4.62
+143,Coventry,Aston Villa,3.63,3.56,1.96,3.73,3.58,1.95
+144,Crystal Palace,Man United,3.08,3.74,2.11,3.03,3.67,2.18
+145,Fulham,Brentford,3.01,3.48,2.25,2.97,3.43,2.3
+146,Hull,Tottenham,4.51,3.69,1.74,4.47,3.6,1.79
+147,Ipswich,Newcastle,3.51,3.57,2.0,3.65,3.5,1.98
+148,Liverpool,Leeds,1.83,3.71,3.96,1.95,3.68,3.62
+149,Man City,Chelsea,1.59,4.43,4.77,1.64,4.32,4.58
+150,Sunderland,Nott'm Forest,3.68,3.11,2.12,3.79,3.11,2.1
+151,Bournemouth,Coventry,1.38,4.99,7.33,1.39,5.01,7.06
+152,Arsenal,Man United,1.36,5.28,7.09,1.39,5.33,6.59
+153,Brentford,Newcastle,1.95,3.76,3.56,1.98,3.69,3.52
+154,Brighton,Ipswich,1.3,5.53,8.72,1.28,5.82,9.34
+155,Chelsea,Aston Villa,1.97,3.78,3.4,2.01,3.71,3.4
+156,Leeds,Fulham,1.8,3.58,4.38,1.87,3.28,4.43
+157,Liverpool,Tottenham,1.84,3.79,3.9,1.81,4.01,3.86
+158,Man City,Hull,1.24,6.47,9.55,1.2,7.28,11.38
+159,Nott'm Forest,Everton,2.14,3.3,3.41,2.36,3.2,3.1
+160,Sunderland,Crystal Palace,2.29,3.29,3.09,2.56,3.07,2.9
