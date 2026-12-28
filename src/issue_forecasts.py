@@ -109,8 +109,8 @@ def publish_current(schedule, results) -> int:
 
 def run(now: datetime, window: float = WINDOW, use_feed: bool = True) -> dict:
     log.verify()
-    report = refresh(market=False, now=now) if use_feed else {"FixtureFeed": "OK"}
-    feed_ok = report["FixtureFeed"] == "OK"
+    report = refresh(market=False, now=now) if use_feed else {"FixtureFeed": "Not requested; saved records used"}
+    feed_ok = not report["FixtureFeed"].startswith("FAILED")
     schedule, results = load_schedule(), load_results()
     fixtures, waiting = due(schedule, results, log.load(), uk_now(now), window if feed_ok else min(window, STALE_ALLOWED))
     if len(fixtures):

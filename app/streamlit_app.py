@@ -277,7 +277,7 @@ def render_footer():
 
 
 def fixtures_page():
-    st.markdown('''<div class="hero"><div class="hero-kicker">2026–27 · Probability Engine</div><div class="hero-title">See the match.<br>See the probabilities.</div><div class="hero-copy">A frozen Premier League forecasting model translating expected goals, team form and pre-match information into easy-to-read win, draw and loss probabilities. Every forecast is recorded before kick-off.</div><div class="status-row"><div class="hero-chip"><span class="hero-chip-dot"></span> Frozen production model</div><div class="hero-chip">70 pre-match predictors</div><div class="hero-chip">Independent Poisson forecasts</div></div></div>''', unsafe_allow_html=True)
+    st.markdown('''<div class="hero"><div class="hero-kicker">2026–27 · Probability Engine</div><div class="hero-title">See the match.<br>See the probabilities.</div><div class="hero-copy">A frozen Premier League forecasting model translating expected goals, team form and pre-match information into easy-to-read win, draw and loss probabilities, recorded before kick-off.</div><div class="status-row"><div class="hero-chip"><span class="hero-chip-dot"></span> Frozen production model</div><div class="hero-chip">70 pre-match predictors</div><div class="hero-chip">Independent Poisson forecasts</div></div></div>''', unsafe_allow_html=True)
 
     c1,c2,c3 = st.columns([1.4,1,1])
     teams = ["All clubs"] + sorted(set(FORECASTS.OfficialHomeTeam) | set(FORECASTS.OfficialAwayTeam))
@@ -382,9 +382,9 @@ def loss_chart(run: pd.DataFrame, prefix: str, first: int):
     d = run.loc[run.Match >= first, ["Match", "Evaluation", *names]].rename(columns=names)
     long = d.melt(["Match", "Evaluation"], var_name="Forecaster", value_name="Log loss").dropna()
     base = alt.Chart(long).encode(
-        x=alt.X("Match:Q", title="Matches with closing odds, in kick-off order", axis=alt.Axis(grid=False)),
+        x=alt.X("Match:Q", title="Matches with closing odds, in kick-off order", axis=alt.Axis(grid=False, tickCount=8)),
         y=alt.Y("Log loss:Q", scale=alt.Scale(zero=False), title="Log loss (lower is better)"),
-        color=alt.Color("Forecaster:N", scale=SERIES, legend=alt.Legend(orient="top", title=None)))
+        color=alt.Color("Forecaster:N", scale=SERIES, legend=alt.Legend(orient="top", title=None, columns=2)))
     near = alt.selection_point(nearest=True, on="pointerover", fields=["Match"], empty=False)
     points = base.mark_circle(size=70).encode(
         opacity=alt.condition(near, alt.value(1), alt.value(0)),
@@ -427,14 +427,14 @@ def season_page():
     st.divider(); st.subheader("Cumulative log loss")
     st.altair_chart(loss_chart(run, "Cumulative", 10), use_container_width=True)
     prospective = int((run.Evaluation == "Prospective").sum())
-    st.caption(f"{prospective} prospective and {len(run) - prospective} retrospective forecasts. Hover over a line to see which. Starts at match 10.")
+    st.caption(f"{prospective} prospective and {len(run) - prospective} retrospective forecasts. Select a point on a line to see which. Starts at match 10.")
     if run.RollingModel.notna().any():
         st.subheader("Rolling 50-match log loss")
         st.altair_chart(loss_chart(run, "Rolling", 50), use_container_width=True)
 
     st.subheader("Calibration")
     x = bins[(bins.Set == choice) & (bins.Forecaster == "Model") & (bins.Count >= 5)]
-    axis = lambda t: dict(title=t, scale=alt.Scale(domain=[0, 1]), axis=alt.Axis(format="%"))
+    axis = lambda t: dict(title=t, scale=alt.Scale(domain=[0, 1]), axis=alt.Axis(format="%", tickCount=5))
     base = alt.Chart(x).encode(x=alt.X("MeanForecast:Q", **axis("Forecast probability")))
     diagonal = alt.Chart(pd.DataFrame({"v": [0, 1]})).mark_line(strokeDash=[5, 4], color="#b9b2bd").encode(x="v:Q", y="v:Q")
     bars = base.mark_rule(color=MODEL_COLOUR, strokeWidth=2, opacity=.45).encode(y=alt.Y("Low:Q", **axis("Observed frequency")), y2="High:Q")
