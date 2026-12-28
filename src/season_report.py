@@ -31,6 +31,7 @@ SETS = ("Prospective", "Retrospective", "Combined")
 def num(x, places=3, sign=False):
     if x is None or pd.isna(x):
         return "–"
+    x = round(float(x), places) + 0.0
     return (f"{x:+.{places}f}" if sign else f"{x:.{places}f}").replace("-", "−")
 
 

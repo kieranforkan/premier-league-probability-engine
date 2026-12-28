@@ -14,7 +14,8 @@ on:
         options: [forecast, report]
         default: forecast
   push:
-    branches: [season-2026-27]   # full rehearsal on real feeds before merging
+    branches: [main]
+    paths: [.github/workflows/season.yml]   # prove a changed schedule straight away
 
 permissions:
   contents: write

@@ -70,7 +70,7 @@ Opening prices are the early average odds recorded ahead of closing. They are no
 | Brier score, opening market | 0.578 | 0.626 | 0.620 |
 | Accuracy, model | 45.0% | 47.1% | 46.9% |
 | Accuracy, opening market | 55.0% | 46.4% | 47.5% |
-| Model's log loss against the market | +2.0% | −0.0% | +0.2% |
+| Model's log loss against the market | +2.0% | +0.0% | +0.2% |
 | Share of historical-to-market gap closed | – | 100% | 96% |
 
 The share of the gap closed is a ratio of two small differences and is imprecise. For the combined season its 95% interval runs from 35% to 193%. It is not reported below 50 matches.
@@ -87,7 +87,7 @@ Differences are model minus benchmark, so a negative figure favours the model.
 | Historical rates, retrospective | 150 | −0.057 | −0.105 to −0.006 | −0.103 to −0.010 | 0.03 |
 | Historical rates, combined | 170 | −0.054 | −0.101 to −0.007 | −0.098 to −0.008 | 0.03 |
 | Opening market, prospective | 20 | +0.019 | −0.076 to +0.105 | – | 0.69 |
-| Opening market, retrospective | 140 | −0.000 | −0.031 to +0.029 | −0.027 to +0.028 | 1.00 |
+| Opening market, retrospective | 140 | +0.000 | −0.031 to +0.029 | −0.027 to +0.028 | 1.00 |
 | Opening market, combined | 160 | +0.002 | −0.026 to +0.031 | −0.022 to +0.027 | 0.87 |
 | Closing market, prospective | 20 | +0.024 | −0.078 to +0.114 | – | 0.63 |
 | Closing market, retrospective | 140 | +0.000 | −0.031 to +0.030 | −0.029 to +0.033 | 0.99 |
