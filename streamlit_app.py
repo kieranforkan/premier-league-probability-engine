@@ -15,7 +15,7 @@ st.set_page_config(
 )
 
 APP_DIR = Path(__file__).resolve().parent
-PROJECT_ROOT = APP_DIR.parent
+PROJECT_ROOT = APP_DIR
 FORECAST_DIR = PROJECT_ROOT / "outputs" / "forecasts" / "2026_27"
 CURRENT_FORECAST_PATH = FORECAST_DIR / "current_live_forecasts.csv"
 FINAL_OPENING_PATH = FORECAST_DIR / "opening_round_final_forecast_table.csv"

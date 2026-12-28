@@ -6,7 +6,7 @@ The project combines Elo ratings, recent team performance, venue-specific form, 
 
 The final production model was trained on **4,180 Premier League fixtures across 11 seasons**, from 2015–16 through 2025–26, and is now being used prospectively for the **2026–27 Premier League season**.
 
-> **Current status:** Production model frozen and 2026–27 forecasting pipeline operational.
+> **Current status (28 December 2026):** Frozen model, 170 of 380 matches evaluated: 20 prospective forecasts and 150 retrospective replays. The model beats a simple historical baseline. It has been close to the closing market so far this season, but has not been shown to match it, and longer tests favour the market. Forecasts are now recorded before kick-off each round. See the [validation summary](docs/validation_summary.md) and [weekly updates](docs/weekly_updates/).
 
 ---
 
@@ -676,6 +676,25 @@ There is **no automatic in-season model refitting**.
 
 ---
 
+# 2026–27 Results So Far
+
+Matches played up to 27 December 2026. Lower log loss is better.
+
+| Set | Matches | Model | Historical rates | With closing odds | Model | Market |
+|---|---:|---:|---:|---:|---:|---:|
+| **Prospective** (fixtures 1–20) | 20 | 1.0002 | 1.0368 | 20 | 1.0002 | **0.9759** |
+| **Retrospective** (fixtures 21–170) | 150 | 1.0403 | 1.0971 | 140 | 1.0386 | **1.0384** |
+| **Combined** | 170 | 1.0355 | 1.0900 | 160 | 1.0338 | **1.0306** |
+
+- Prospective forecasts were saved before kick-off. Retrospective forecasts are a chronological backtest of the same frozen model, generated on 28 December 2026.
+- The model beats historical rates by 0.054 (95% interval 0.007 to 0.101).
+- The market leads by 0.003 (95% interval: market 0.032 ahead to model 0.027 ahead). This sample cannot separate them, and that is not evidence that they are equal. Over the previous six seasons the same design trailed the market by about 0.032.
+- Look-ahead tests on all 150 retrospective forecasts found no leakage.
+
+Method, tests and limitations: [validation summary](docs/validation_summary.md). Ongoing work: [prospective evaluation](docs/prospective_evaluation.md).
+
+---
+
 # Why Future Fixtures Cannot All Be Forecast Immediately
 
 Some predictors are dynamic.
@@ -793,7 +812,8 @@ premier-league-probability-engine/
 │   ├── 02_feature_engineering.ipynb
 │   ├── ...
 │   ├── 10_production_refit.ipynb
-│   └── 11_2026_27_forecasts.ipynb
+│   ├── 11_2026_27_forecasts.ipynb
+│   └── 12_2026_27_mid_season_evaluation.ipynb
 │
 ├── outputs/
 │   ├── forecasts/
@@ -802,7 +822,12 @@ premier-league-probability-engine/
 │
 ├── models/
 │
-├── requirements-streamlit.txt
+├── docs/
+├── prospective/
+├── src/
+├── tests/
+│
+├── streamlit_app.py
 ├── README.md
 └── .gitignore
 ```
@@ -816,7 +841,7 @@ The notebooks document the research and validation process, while the production
 Clone the repository:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/premier-league-probability-engine.git
+git clone https://github.com/kieranforkan/premier-league-probability-engine.git
 ```
 
 Move into the project:
@@ -830,7 +855,7 @@ Create and activate a virtual environment if required.
 Then install the Streamlit dependencies:
 
 ```bash
-python -m pip install -r requirements-streamlit.txt
+python -m pip install -r app/requirements.txt
 ```
 
 Run the application:
@@ -935,7 +960,7 @@ This allows its prospective performance to be evaluated cleanly.
 
 The current model deliberately remains relatively structured and interpretable.
 
-Potential limitations include:
+The points that matter most for interpreting the results are in the [validation summary](docs/validation_summary.md#material-limitations). Structural limitations include:
 
 ### Independent goal assumption
 
@@ -1051,7 +1076,7 @@ MMath Mathematics, University of Sheffield
 
 Quantitative modelling · probability · financial mathematics
 
-GitHub: `ADD_GITHUB_PROFILE_URL`
+GitHub: [kieranforkan](https://github.com/kieranforkan)
 
 ---
 
@@ -1073,5 +1098,7 @@ GitHub: `ADD_GITHUB_PROFILE_URL`
 ✓ Live-season update runner operational
 ✓ Streamlit interface built
 
-→ Next: prospective 2026–27 evaluation
+✓ First 2026–27 evaluation complete (170 of 380 matches)
+
+→ Next: live forecasts for every remaining round
 ```

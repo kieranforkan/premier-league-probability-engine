@@ -1,0 +1,11 @@
+{
+  "live_forecasts_scored": 20,
+  "log_loss_model": 1.000201381646976,
+  "log_loss_baseline": 1.0367898506198119,
+  "with_closing_odds": 20,
+  "log_loss_model_same_matches": 1.000201381646976,
+  "log_loss_market_same_matches": 0.9759288752290141,
+  "gap_to_market": 0.024272506417961918,
+  "gap_95_low": -0.0778071996970824,
+  "gap_95_high": 0.11448319489107073
+}

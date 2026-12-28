@@ -1,0 +1,20 @@
+name: Verify forecast records
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -r prospective/requirements.txt pytest
+      - run: python prospective/run.py verify --against ${{ github.event.pull_request.base.sha || github.event.before || 'HEAD~1' }}
+      - run: python -m pytest tests -q
+      - name: Check the live feeds
+        run: python prospective/run.py check

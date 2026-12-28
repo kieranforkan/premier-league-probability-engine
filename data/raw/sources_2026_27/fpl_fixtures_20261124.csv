@@ -1,0 +1,381 @@
+HomeTeam,AwayTeam,Matchweek,KickoffUK,Finished,FTHG,FTAG
+Arsenal,Coventry,1,2026-08-21 20:00:00,True,3,0
+Hull,Man United,1,2026-08-22 12:30:00,True,2,0
+Everton,Crystal Palace,1,2026-08-22 15:00:00,True,2,0
+Ipswich,Sunderland,1,2026-08-22 15:00:00,True,2,1
+Nott'm Forest,Leeds,1,2026-08-22 15:00:00,True,0,1
+Brentford,Tottenham,1,2026-08-22 17:30:00,True,3,0
+Brighton,Aston Villa,1,2026-08-23 14:00:00,True,4,0
+Man City,Bournemouth,1,2026-08-23 14:00:00,True,2,1
+Newcastle,Liverpool,1,2026-08-23 16:30:00,True,2,2
+Fulham,Chelsea,1,2026-08-24 20:00:00,True,2,3
+Crystal Palace,Man City,2,2026-08-28 20:00:00,True,1,4
+Liverpool,Nott'm Forest,2,2026-08-29 12:30:00,True,2,2
+Bournemouth,Everton,2,2026-08-29 15:00:00,True,1,1
+Coventry,Hull,2,2026-08-29 15:00:00,True,0,1
+Tottenham,Newcastle,2,2026-08-29 17:30:00,True,0,2
+Chelsea,Brighton,2,2026-08-30 14:00:00,True,4,3
+Leeds,Brentford,2,2026-08-30 14:00:00,True,1,1
+Sunderland,Fulham,2,2026-08-30 14:00:00,True,1,0
+Man United,Ipswich,2,2026-08-30 16:30:00,True,5,2
+Aston Villa,Arsenal,2,2026-08-31 20:00:00,True,0,1
+Ipswich,Liverpool,3,2026-09-04 20:00:00,True,0,2
+Newcastle,Bournemouth,3,2026-09-05 12:30:00,True,2,2
+Brentford,Sunderland,3,2026-09-05 15:00:00,True,1,1
+Brighton,Leeds,3,2026-09-05 15:00:00,True,1,1
+Fulham,Crystal Palace,3,2026-09-05 15:00:00,True,2,3
+Man City,Coventry,3,2026-09-05 15:00:00,True,1,0
+Nott'm Forest,Tottenham,3,2026-09-05 15:00:00,True,0,0
+Hull,Aston Villa,3,2026-09-05 17:30:00,True,0,0
+Everton,Man United,3,2026-09-06 14:00:00,True,2,2
+Arsenal,Chelsea,3,2026-09-06 16:30:00,True,2,1
+Aston Villa,Nott'm Forest,4,2026-09-12 15:00:00,True,1,2
+Bournemouth,Brentford,4,2026-09-12 15:00:00,True,2,2
+Chelsea,Hull,4,2026-09-12 15:00:00,True,2,2
+Crystal Palace,Ipswich,4,2026-09-12 15:00:00,True,2,3
+Liverpool,Fulham,4,2026-09-12 15:00:00,True,0,0
+Tottenham,Everton,4,2026-09-12 17:30:00,True,0,0
+Sunderland,Arsenal,4,2026-09-12 20:00:00,True,0,2
+Coventry,Brighton,4,2026-09-13 14:00:00,True,0,5
+Man United,Man City,4,2026-09-13 16:30:00,True,0,1
+Leeds,Newcastle,4,2026-09-14 20:00:00,True,4,1
+Brentford,Chelsea,5,2026-09-18 20:00:00,True,3,0
+Tottenham,Aston Villa,5,2026-09-19 12:30:00,True,2,3
+Brighton,Arsenal,5,2026-09-19 15:00:00,True,3,0
+Everton,Ipswich,5,2026-09-19 15:00:00,True,1,0
+Newcastle,Hull,5,2026-09-19 15:00:00,True,2,1
+Nott'm Forest,Coventry,5,2026-09-19 17:30:00,True,0,1
+Bournemouth,Liverpool,5,2026-09-20 14:00:00,True,0,1
+Leeds,Crystal Palace,5,2026-09-20 14:00:00,True,0,0
+Man City,Sunderland,5,2026-09-20 14:00:00,True,5,3
+Fulham,Man United,5,2026-09-20 16:30:00,True,1,1
+Arsenal,Leeds,6,2026-10-10 12:30:00,True,2,1
+Aston Villa,Brentford,6,2026-10-10 15:00:00,True,2,2
+Chelsea,Bournemouth,6,2026-10-10 15:00:00,True,5,1
+Ipswich,Fulham,6,2026-10-10 15:00:00,True,2,1
+Sunderland,Brighton,6,2026-10-10 15:00:00,True,0,2
+Man United,Tottenham,6,2026-10-10 17:30:00,True,1,1
+Crystal Palace,Nott'm Forest,6,2026-10-11 14:00:00,True,3,1
+Hull,Everton,6,2026-10-11 14:00:00,True,2,2
+Liverpool,Man City,6,2026-10-11 16:30:00,True,0,3
+Coventry,Newcastle,6,2026-10-12 20:00:00,True,4,1
+Everton,Chelsea,7,2026-10-17 12:30:00,True,0,2
+Brentford,Liverpool,7,2026-10-17 15:00:00,True,1,2
+Fulham,Hull,7,2026-10-17 15:00:00,True,1,0
+Man City,Ipswich,7,2026-10-17 15:00:00,True,3,2
+Newcastle,Aston Villa,7,2026-10-17 17:30:00,True,0,1
+Bournemouth,Sunderland,7,2026-10-18 14:00:00,True,2,0
+Brighton,Crystal Palace,7,2026-10-18 14:00:00,True,5,0
+Leeds,Man United,7,2026-10-18 14:00:00,True,1,1
+Nott'm Forest,Arsenal,7,2026-10-18 16:30:00,True,0,1
+Tottenham,Coventry,7,2026-10-19 20:00:00,True,3,1
+Ipswich,Nott'm Forest,8,2026-10-23 20:00:00,True,1,1
+Aston Villa,Man City,8,2026-10-24 12:30:00,True,2,1
+Arsenal,Everton,8,2026-10-24 15:00:00,True,2,0
+Coventry,Fulham,8,2026-10-24 15:00:00,True,0,1
+Chelsea,Tottenham,8,2026-10-24 17:30:00,True,0,2
+Crystal Palace,Newcastle,8,2026-10-25 14:00:00,True,0,2
+Hull,Brentford,8,2026-10-25 14:00:00,True,1,1
+Liverpool,Brighton,8,2026-10-25 14:00:00,True,2,0
+Man United,Bournemouth,8,2026-10-25 14:00:00,True,0,3
+Sunderland,Leeds,8,2026-10-25 16:30:00,True,0,0
+Chelsea,Man United,9,2026-10-31 12:30:00,True,2,0
+Bournemouth,Leeds,9,2026-10-31 15:00:00,True,2,0
+Brentford,Nott'm Forest,9,2026-10-31 15:00:00,True,2,0
+Coventry,Sunderland,9,2026-10-31 15:00:00,True,3,1
+Hull,Ipswich,9,2026-10-31 15:00:00,True,2,2
+Man City,Brighton,9,2026-10-31 15:00:00,True,0,1
+Tottenham,Crystal Palace,9,2026-10-31 17:30:00,True,2,0
+Aston Villa,Fulham,9,2026-10-31 20:00:00,True,1,1
+Liverpool,Arsenal,9,2026-11-01 16:30:00,True,0,1
+Newcastle,Everton,9,2026-11-02 20:00:00,True,0,1
+Everton,Coventry,10,2026-11-06 20:00:00,True,3,1
+Leeds,Tottenham,10,2026-11-07 12:30:00,True,1,0
+Arsenal,Hull,10,2026-11-07 15:00:00,True,1,0
+Fulham,Newcastle,10,2026-11-07 15:00:00,True,1,1
+Nott'm Forest,Man City,10,2026-11-07 17:30:00,True,3,1
+Brighton,Brentford,10,2026-11-08 14:00:00,True,2,0
+Crystal Palace,Liverpool,10,2026-11-08 14:00:00,True,1,3
+Ipswich,Bournemouth,10,2026-11-08 14:00:00,True,1,2
+Sunderland,Chelsea,10,2026-11-08 14:00:00,True,1,0
+Man United,Aston Villa,10,2026-11-08 16:30:00,True,4,4
+Man City,Fulham,11,2026-11-21 12:30:00,False,,
+Aston Villa,Sunderland,11,2026-11-21 15:00:00,False,,
+Bournemouth,Nott'm Forest,11,2026-11-21 15:00:00,False,,
+Chelsea,Leeds,11,2026-11-21 15:00:00,False,,
+Coventry,Crystal Palace,11,2026-11-21 15:00:00,False,,
+Tottenham,Ipswich,11,2026-11-21 15:00:00,False,,
+Newcastle,Arsenal,11,2026-11-21 17:30:00,False,,
+Hull,Brighton,11,2026-11-22 14:00:00,False,,
+Liverpool,Man United,11,2026-11-22 16:30:00,False,,
+Brentford,Everton,11,2026-11-23 20:00:00,False,,
+Nott'm Forest,Chelsea,12,2026-11-27 20:00:00,False,,
+Leeds,Coventry,12,2026-11-28 15:00:00,False,,
+Man United,Brentford,12,2026-11-28 15:00:00,False,,
+Ipswich,Aston Villa,12,2026-11-28 17:30:00,False,,
+Everton,Liverpool,12,2026-11-29 12:00:00,False,,
+Brighton,Newcastle,12,2026-11-29 14:05:00,False,,
+Crystal Palace,Hull,12,2026-11-29 14:05:00,False,,
+Fulham,Bournemouth,12,2026-11-29 14:05:00,False,,
+Sunderland,Tottenham,12,2026-11-29 14:05:00,False,,
+Arsenal,Man City,12,2026-11-29 16:30:00,False,,
+Coventry,Ipswich,13,2026-12-01 20:00:00,False,,
+Chelsea,Crystal Palace,13,2026-12-02 19:30:00,False,,
+Hull,Nott'm Forest,13,2026-12-02 19:30:00,False,,
+Liverpool,Sunderland,13,2026-12-02 19:30:00,False,,
+Man City,Leeds,13,2026-12-02 19:30:00,False,,
+Aston Villa,Everton,13,2026-12-02 20:15:00,False,,
+Bournemouth,Brighton,13,2026-12-02 20:15:00,False,,
+Brentford,Arsenal,13,2026-12-02 20:15:00,False,,
+Newcastle,Man United,13,2026-12-02 20:15:00,False,,
+Tottenham,Fulham,13,2026-12-03 20:00:00,False,,
+Chelsea,Liverpool,14,2026-12-05 12:30:00,False,,
+Aston Villa,Crystal Palace,14,2026-12-05 15:00:00,False,,
+Bournemouth,Hull,14,2026-12-05 15:00:00,False,,
+Leeds,Ipswich,14,2026-12-05 15:00:00,False,,
+Man United,Coventry,14,2026-12-05 15:00:00,False,,
+Nott'm Forest,Brighton,14,2026-12-05 17:30:00,False,,
+Brentford,Man City,14,2026-12-05 20:00:00,False,,
+Everton,Fulham,14,2026-12-06 14:00:00,False,,
+Newcastle,Sunderland,14,2026-12-06 14:00:00,False,,
+Tottenham,Arsenal,14,2026-12-06 16:30:00,False,,
+Fulham,Brentford,15,2026-12-12 15:00:00,False,,
+Ipswich,Newcastle,15,2026-12-12 15:00:00,False,,
+Liverpool,Leeds,15,2026-12-12 15:00:00,False,,
+Man City,Chelsea,15,2026-12-12 17:30:00,False,,
+Arsenal,Bournemouth,15,2026-12-13 14:00:00,False,,
+Brighton,Everton,15,2026-12-13 14:00:00,False,,
+Sunderland,Nott'm Forest,15,2026-12-13 14:00:00,False,,
+Coventry,Aston Villa,15,2026-12-13 16:30:00,False,,
+Crystal Palace,Man United,15,2026-12-13 19:00:00,False,,
+Hull,Tottenham,15,2026-12-14 20:00:00,False,,
+Brentford,Newcastle,16,2026-12-19 12:30:00,False,,
+Bournemouth,Coventry,16,2026-12-19 15:00:00,False,,
+Leeds,Fulham,16,2026-12-19 15:00:00,False,,
+Man City,Hull,16,2026-12-19 15:00:00,False,,
+Liverpool,Tottenham,16,2026-12-19 17:30:00,False,,
+Brighton,Ipswich,16,2026-12-20 14:00:00,False,,
+Nott'm Forest,Everton,16,2026-12-20 14:00:00,False,,
+Sunderland,Crystal Palace,16,2026-12-20 14:00:00,False,,
+Arsenal,Man United,16,2026-12-20 16:30:00,False,,
+Chelsea,Aston Villa,16,2026-12-21 20:00:00,False,,
+Aston Villa,Leeds,17,2026-12-26 12:30:00,False,,
+Everton,Sunderland,17,2026-12-26 15:00:00,False,,
+Fulham,Brighton,17,2026-12-26 15:00:00,False,,
+Ipswich,Brentford,17,2026-12-26 15:00:00,False,,
+Tottenham,Bournemouth,17,2026-12-26 15:00:00,False,,
+Hull,Liverpool,17,2026-12-26 17:30:00,False,,
+Newcastle,Man City,17,2026-12-26 20:00:00,False,,
+Coventry,Chelsea,17,2026-12-27 14:00:00,False,,
+Man United,Nott'm Forest,17,2026-12-27 16:30:00,False,,
+Crystal Palace,Arsenal,17,2026-12-27 19:00:00,False,,
+Hull,Leeds,18,2026-12-29 19:30:00,False,,
+Tottenham,Brighton,18,2026-12-29 19:30:00,False,,
+Everton,Man City,18,2026-12-29 20:15:00,False,,
+Coventry,Brentford,18,2026-12-30 19:30:00,False,,
+Crystal Palace,Bournemouth,18,2026-12-30 19:30:00,False,,
+Fulham,Arsenal,18,2026-12-30 19:30:00,False,,
+Man United,Sunderland,18,2026-12-30 19:30:00,False,,
+Newcastle,Nott'm Forest,18,2026-12-30 19:30:00,False,,
+Aston Villa,Liverpool,18,2026-12-30 20:15:00,False,,
+Ipswich,Chelsea,18,2026-12-30 20:15:00,False,,
+Leeds,Everton,19,2027-01-01 20:00:00,False,,
+Brighton,Man United,19,2027-01-02 12:30:00,False,,
+Arsenal,Ipswich,19,2027-01-02 15:00:00,False,,
+Brentford,Crystal Palace,19,2027-01-02 15:00:00,False,,
+Liverpool,Coventry,19,2027-01-02 15:00:00,False,,
+Nott'm Forest,Fulham,19,2027-01-02 15:00:00,False,,
+Sunderland,Hull,19,2027-01-02 15:00:00,False,,
+Bournemouth,Aston Villa,19,2027-01-02 17:30:00,False,,
+Chelsea,Newcastle,19,2027-01-03 14:00:00,False,,
+Man City,Tottenham,19,2027-01-03 16:30:00,False,,
+Arsenal,Brentford,20,2027-01-05 19:30:00,False,,
+Brighton,Bournemouth,20,2027-01-05 19:30:00,False,,
+Everton,Aston Villa,20,2027-01-05 19:30:00,False,,
+Nott'm Forest,Hull,20,2027-01-05 19:30:00,False,,
+Sunderland,Liverpool,20,2027-01-05 20:15:00,False,,
+Crystal Palace,Chelsea,20,2027-01-06 19:30:00,False,,
+Fulham,Tottenham,20,2027-01-06 19:30:00,False,,
+Ipswich,Coventry,20,2027-01-06 19:30:00,False,,
+Leeds,Man City,20,2027-01-06 20:15:00,False,,
+Man United,Newcastle,20,2027-01-07 20:00:00,False,,
+Aston Villa,Man United,21,2027-01-16 15:00:00,False,,
+Bournemouth,Ipswich,21,2027-01-16 15:00:00,False,,
+Brentford,Brighton,21,2027-01-16 15:00:00,False,,
+Chelsea,Sunderland,21,2027-01-16 15:00:00,False,,
+Coventry,Everton,21,2027-01-16 15:00:00,False,,
+Hull,Arsenal,21,2027-01-16 15:00:00,False,,
+Liverpool,Crystal Palace,21,2027-01-16 15:00:00,False,,
+Man City,Nott'm Forest,21,2027-01-16 15:00:00,False,,
+Newcastle,Fulham,21,2027-01-16 15:00:00,False,,
+Tottenham,Leeds,21,2027-01-16 15:00:00,False,,
+Arsenal,Newcastle,22,2027-01-23 15:00:00,False,,
+Brighton,Man City,22,2027-01-23 15:00:00,False,,
+Crystal Palace,Tottenham,22,2027-01-23 15:00:00,False,,
+Everton,Brentford,22,2027-01-23 15:00:00,False,,
+Fulham,Aston Villa,22,2027-01-23 15:00:00,False,,
+Ipswich,Hull,22,2027-01-23 15:00:00,False,,
+Leeds,Chelsea,22,2027-01-23 15:00:00,False,,
+Man United,Liverpool,22,2027-01-23 15:00:00,False,,
+Nott'm Forest,Bournemouth,22,2027-01-23 15:00:00,False,,
+Sunderland,Coventry,22,2027-01-23 15:00:00,False,,
+Aston Villa,Ipswich,23,2027-01-30 15:00:00,False,,
+Bournemouth,Fulham,23,2027-01-30 15:00:00,False,,
+Brentford,Man United,23,2027-01-30 15:00:00,False,,
+Chelsea,Nott'm Forest,23,2027-01-30 15:00:00,False,,
+Coventry,Leeds,23,2027-01-30 15:00:00,False,,
+Hull,Crystal Palace,23,2027-01-30 15:00:00,False,,
+Liverpool,Everton,23,2027-01-30 15:00:00,False,,
+Man City,Arsenal,23,2027-01-30 15:00:00,False,,
+Newcastle,Brighton,23,2027-01-30 15:00:00,False,,
+Tottenham,Sunderland,23,2027-01-30 15:00:00,False,,
+Arsenal,Liverpool,24,2027-02-06 15:00:00,False,,
+Brighton,Hull,24,2027-02-06 15:00:00,False,,
+Crystal Palace,Coventry,24,2027-02-06 15:00:00,False,,
+Everton,Newcastle,24,2027-02-06 15:00:00,False,,
+Fulham,Man City,24,2027-02-06 15:00:00,False,,
+Ipswich,Tottenham,24,2027-02-06 15:00:00,False,,
+Leeds,Bournemouth,24,2027-02-06 15:00:00,False,,
+Man United,Chelsea,24,2027-02-06 15:00:00,False,,
+Nott'm Forest,Brentford,24,2027-02-06 15:00:00,False,,
+Sunderland,Aston Villa,24,2027-02-06 15:00:00,False,,
+Aston Villa,Bournemouth,25,2027-02-10 20:00:00,False,,
+Coventry,Liverpool,25,2027-02-10 20:00:00,False,,
+Crystal Palace,Brentford,25,2027-02-10 20:00:00,False,,
+Everton,Leeds,25,2027-02-10 20:00:00,False,,
+Fulham,Nott'm Forest,25,2027-02-10 20:00:00,False,,
+Hull,Sunderland,25,2027-02-10 20:00:00,False,,
+Ipswich,Arsenal,25,2027-02-10 20:00:00,False,,
+Man United,Brighton,25,2027-02-10 20:00:00,False,,
+Newcastle,Chelsea,25,2027-02-10 20:00:00,False,,
+Tottenham,Man City,25,2027-02-10 20:00:00,False,,
+Arsenal,Fulham,26,2027-02-20 15:00:00,False,,
+Bournemouth,Crystal Palace,26,2027-02-20 15:00:00,False,,
+Brentford,Coventry,26,2027-02-20 15:00:00,False,,
+Brighton,Tottenham,26,2027-02-20 15:00:00,False,,
+Chelsea,Ipswich,26,2027-02-20 15:00:00,False,,
+Leeds,Aston Villa,26,2027-02-20 15:00:00,False,,
+Liverpool,Hull,26,2027-02-20 15:00:00,False,,
+Man City,Newcastle,26,2027-02-20 15:00:00,False,,
+Nott'm Forest,Man United,26,2027-02-20 15:00:00,False,,
+Sunderland,Everton,26,2027-02-20 15:00:00,False,,
+Aston Villa,Chelsea,27,2027-02-27 15:00:00,False,,
+Coventry,Bournemouth,27,2027-02-27 15:00:00,False,,
+Crystal Palace,Sunderland,27,2027-02-27 15:00:00,False,,
+Everton,Nott'm Forest,27,2027-02-27 15:00:00,False,,
+Fulham,Leeds,27,2027-02-27 15:00:00,False,,
+Hull,Man City,27,2027-02-27 15:00:00,False,,
+Ipswich,Brighton,27,2027-02-27 15:00:00,False,,
+Man United,Arsenal,27,2027-02-27 15:00:00,False,,
+Newcastle,Brentford,27,2027-02-27 15:00:00,False,,
+Tottenham,Liverpool,27,2027-02-27 15:00:00,False,,
+Arsenal,Crystal Palace,28,2027-03-03 20:00:00,False,,
+Bournemouth,Tottenham,28,2027-03-03 20:00:00,False,,
+Brentford,Ipswich,28,2027-03-03 20:00:00,False,,
+Brighton,Fulham,28,2027-03-03 20:00:00,False,,
+Chelsea,Coventry,28,2027-03-03 20:00:00,False,,
+Leeds,Hull,28,2027-03-03 20:00:00,False,,
+Liverpool,Aston Villa,28,2027-03-03 20:00:00,False,,
+Man City,Everton,28,2027-03-03 20:00:00,False,,
+Nott'm Forest,Newcastle,28,2027-03-03 20:00:00,False,,
+Sunderland,Man United,28,2027-03-03 20:00:00,False,,
+Aston Villa,Hull,29,2027-03-13 15:00:00,False,,
+Bournemouth,Newcastle,29,2027-03-13 15:00:00,False,,
+Chelsea,Arsenal,29,2027-03-13 15:00:00,False,,
+Coventry,Man City,29,2027-03-13 15:00:00,False,,
+Crystal Palace,Fulham,29,2027-03-13 15:00:00,False,,
+Leeds,Brighton,29,2027-03-13 15:00:00,False,,
+Liverpool,Ipswich,29,2027-03-13 15:00:00,False,,
+Man United,Everton,29,2027-03-13 15:00:00,False,,
+Tottenham,Nott'm Forest,29,2027-03-13 15:00:00,False,,
+Sunderland,Brentford,29,2027-03-13 15:00:00,False,,
+Arsenal,Sunderland,30,2027-03-20 15:00:00,False,,
+Brentford,Bournemouth,30,2027-03-20 15:00:00,False,,
+Brighton,Coventry,30,2027-03-20 15:00:00,False,,
+Everton,Tottenham,30,2027-03-20 15:00:00,False,,
+Fulham,Liverpool,30,2027-03-20 15:00:00,False,,
+Hull,Chelsea,30,2027-03-20 15:00:00,False,,
+Ipswich,Crystal Palace,30,2027-03-20 15:00:00,False,,
+Man City,Man United,30,2027-03-20 15:00:00,False,,
+Newcastle,Leeds,30,2027-03-20 15:00:00,False,,
+Nott'm Forest,Aston Villa,30,2027-03-20 15:00:00,False,,
+Aston Villa,Brighton,31,2027-04-10 15:00:00,False,,
+Bournemouth,Man City,31,2027-04-10 15:00:00,False,,
+Chelsea,Fulham,31,2027-04-10 15:00:00,False,,
+Coventry,Arsenal,31,2027-04-10 15:00:00,False,,
+Crystal Palace,Everton,31,2027-04-10 15:00:00,False,,
+Leeds,Nott'm Forest,31,2027-04-10 15:00:00,False,,
+Liverpool,Newcastle,31,2027-04-10 15:00:00,False,,
+Man United,Hull,31,2027-04-10 15:00:00,False,,
+Tottenham,Brentford,31,2027-04-10 15:00:00,False,,
+Sunderland,Ipswich,31,2027-04-10 15:00:00,False,,
+Arsenal,Aston Villa,32,2027-04-17 15:00:00,False,,
+Brentford,Leeds,32,2027-04-17 15:00:00,False,,
+Brighton,Chelsea,32,2027-04-17 15:00:00,False,,
+Everton,Bournemouth,32,2027-04-17 15:00:00,False,,
+Fulham,Sunderland,32,2027-04-17 15:00:00,False,,
+Hull,Coventry,32,2027-04-17 15:00:00,False,,
+Ipswich,Man United,32,2027-04-17 15:00:00,False,,
+Man City,Crystal Palace,32,2027-04-17 15:00:00,False,,
+Newcastle,Tottenham,32,2027-04-17 15:00:00,False,,
+Nott'm Forest,Liverpool,32,2027-04-17 15:00:00,False,,
+Aston Villa,Coventry,33,2027-04-24 15:00:00,False,,
+Bournemouth,Arsenal,33,2027-04-24 15:00:00,False,,
+Brentford,Fulham,33,2027-04-24 15:00:00,False,,
+Chelsea,Man City,33,2027-04-24 15:00:00,False,,
+Everton,Brighton,33,2027-04-24 15:00:00,False,,
+Leeds,Liverpool,33,2027-04-24 15:00:00,False,,
+Man United,Crystal Palace,33,2027-04-24 15:00:00,False,,
+Newcastle,Ipswich,33,2027-04-24 15:00:00,False,,
+Nott'm Forest,Sunderland,33,2027-04-24 15:00:00,False,,
+Tottenham,Hull,33,2027-04-24 15:00:00,False,,
+Arsenal,Tottenham,34,2027-05-01 15:00:00,False,,
+Brighton,Nott'm Forest,34,2027-05-01 15:00:00,False,,
+Coventry,Man United,34,2027-05-01 15:00:00,False,,
+Crystal Palace,Aston Villa,34,2027-05-01 15:00:00,False,,
+Fulham,Everton,34,2027-05-01 15:00:00,False,,
+Hull,Bournemouth,34,2027-05-01 15:00:00,False,,
+Ipswich,Leeds,34,2027-05-01 15:00:00,False,,
+Liverpool,Chelsea,34,2027-05-01 15:00:00,False,,
+Man City,Brentford,34,2027-05-01 15:00:00,False,,
+Sunderland,Newcastle,34,2027-05-01 15:00:00,False,,
+Bournemouth,Man United,35,2027-05-08 15:00:00,False,,
+Brentford,Aston Villa,35,2027-05-08 15:00:00,False,,
+Brighton,Sunderland,35,2027-05-08 15:00:00,False,,
+Everton,Hull,35,2027-05-08 15:00:00,False,,
+Fulham,Ipswich,35,2027-05-08 15:00:00,False,,
+Leeds,Arsenal,35,2027-05-08 15:00:00,False,,
+Man City,Liverpool,35,2027-05-08 15:00:00,False,,
+Newcastle,Coventry,35,2027-05-08 15:00:00,False,,
+Nott'm Forest,Crystal Palace,35,2027-05-08 15:00:00,False,,
+Tottenham,Chelsea,35,2027-05-08 15:00:00,False,,
+Arsenal,Nott'm Forest,36,2027-05-15 15:00:00,False,,
+Aston Villa,Newcastle,36,2027-05-15 15:00:00,False,,
+Chelsea,Everton,36,2027-05-15 15:00:00,False,,
+Coventry,Tottenham,36,2027-05-15 15:00:00,False,,
+Crystal Palace,Brighton,36,2027-05-15 15:00:00,False,,
+Hull,Fulham,36,2027-05-15 15:00:00,False,,
+Ipswich,Man City,36,2027-05-15 15:00:00,False,,
+Liverpool,Brentford,36,2027-05-15 15:00:00,False,,
+Man United,Leeds,36,2027-05-15 15:00:00,False,,
+Sunderland,Bournemouth,36,2027-05-15 15:00:00,False,,
+Bournemouth,Chelsea,37,2027-05-23 15:00:00,False,,
+Brentford,Hull,37,2027-05-23 15:00:00,False,,
+Brighton,Liverpool,37,2027-05-23 15:00:00,False,,
+Everton,Arsenal,37,2027-05-23 15:00:00,False,,
+Fulham,Coventry,37,2027-05-23 15:00:00,False,,
+Leeds,Sunderland,37,2027-05-23 15:00:00,False,,
+Man City,Aston Villa,37,2027-05-23 15:00:00,False,,
+Newcastle,Crystal Palace,37,2027-05-23 15:00:00,False,,
+Nott'm Forest,Ipswich,37,2027-05-23 15:00:00,False,,
+Tottenham,Man United,37,2027-05-23 15:00:00,False,,
+Arsenal,Brighton,38,2027-05-30 16:00:00,False,,
+Aston Villa,Tottenham,38,2027-05-30 16:00:00,False,,
+Chelsea,Brentford,38,2027-05-30 16:00:00,False,,
+Coventry,Nott'm Forest,38,2027-05-30 16:00:00,False,,
+Crystal Palace,Leeds,38,2027-05-30 16:00:00,False,,
+Hull,Newcastle,38,2027-05-30 16:00:00,False,,
+Ipswich,Everton,38,2027-05-30 16:00:00,False,,
+Liverpool,Bournemouth,38,2027-05-30 16:00:00,False,,
+Man United,Fulham,38,2027-05-30 16:00:00,False,,
+Sunderland,Man City,38,2027-05-30 16:00:00,False,,

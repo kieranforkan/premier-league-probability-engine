@@ -1,0 +1,161 @@
+Date,Time,HomeTeam,AwayTeam,FTHG,FTAG,FTR,AvgCH,AvgCD,AvgCA,OddsReadCheck
+21/08/2026,20:00,Arsenal,Coventry,3,0,H,1.2,6.72,14.0,Two reads agree
+22/08/2026,12:30,Hull,Man United,2,0,H,8.49,5.11,1.34,Two reads agree
+22/08/2026,15:00,Everton,Crystal Palace,2,0,H,2.32,3.36,3.05,Two reads agree
+22/08/2026,15:00,Ipswich,Sunderland,2,1,H,2.83,3.22,2.52,Two reads agree
+22/08/2026,15:00,Nott'm Forest,Leeds,0,1,A,2.45,3.2,2.94,Two reads agree
+22/08/2026,17:30,Brentford,Tottenham,3,0,H,1.99,3.71,3.39,Two reads agree
+23/08/2026,14:00,Brighton,Aston Villa,4,0,H,2.07,3.41,3.52,Two reads agree
+23/08/2026,14:00,Man City,Bournemouth,2,1,H,1.44,4.78,6.36,Two reads agree
+23/08/2026,16:30,Newcastle,Liverpool,2,2,D,3.66,3.82,1.92,Two reads agree
+24/08/2026,20:00,Fulham,Chelsea,2,3,A,3.57,3.5,2.02,Two reads agree
+28/08/2026,20:00,Crystal Palace,Man City,1,4,A,4.96,4.13,1.62,Two reads agree
+29/08/2026,12:30,Liverpool,Nott'm Forest,2,2,D,1.46,4.7,6.09,Two reads agree
+29/08/2026,15:00,Bournemouth,Everton,1,1,D,2.18,3.46,3.24,Two reads agree
+29/08/2026,15:00,Coventry,Hull,0,1,A,1.72,3.82,4.72,Two reads agree
+29/08/2026,17:30,Tottenham,Newcastle,0,2,A,2.15,3.67,3.06,Two reads agree
+30/08/2026,14:00,Chelsea,Brighton,4,3,H,1.83,3.83,3.89,Two reads agree
+30/08/2026,14:00,Leeds,Brentford,1,1,D,2.74,3.4,2.48,Two reads agree
+30/08/2026,14:00,Sunderland,Fulham,1,0,H,2.22,3.29,3.28,Two reads agree
+30/08/2026,16:30,Man United,Ipswich,5,2,H,1.34,5.39,7.68,Two reads agree
+31/08/2026,20:00,Aston Villa,Arsenal,0,1,A,6.54,4.41,1.47,Two reads agree
+04/09/2026,20:00,Ipswich,Liverpool,0,2,A,4.86,4.34,1.62,Two reads agree
+05/09/2026,12:30,Newcastle,Bournemouth,2,2,D,2.12,3.64,3.22,Two reads agree
+05/09/2026,15:00,Brentford,Sunderland,1,1,D,1.68,3.86,4.89,Two reads agree
+05/09/2026,15:00,Brighton,Leeds,1,1,D,1.94,3.63,3.73,Two reads agree
+05/09/2026,15:00,Fulham,Crystal Palace,2,3,A,2.16,3.39,3.35,Two reads agree
+05/09/2026,15:00,Man City,Coventry,1,0,H,1.19,7.18,12.96,Two reads agree
+05/09/2026,15:00,Nott'm Forest,Tottenham,0,0,D,2.64,3.38,2.61,Two reads agree
+05/09/2026,17:30,Hull,Aston Villa,0,0,D,3.92,3.59,1.89,Two reads agree
+06/09/2026,14:00,Everton,Man United,2,2,D,3.65,3.82,1.91,Two reads agree
+06/09/2026,16:30,Arsenal,Chelsea,2,1,H,1.7,3.85,4.74,Two reads conflicted; settled by a third
+12/09/2026,15:00,Aston Villa,Nott'm Forest,1,2,A,2.22,3.43,3.19,Two reads agree
+12/09/2026,15:00,Bournemouth,Brentford,2,2,D,2.29,3.59,2.91,Two reads agree
+12/09/2026,15:00,Chelsea,Hull,2,2,D,1.21,6.67,11.96,Two reads agree
+12/09/2026,15:00,Crystal Palace,Ipswich,2,3,A,2.1,3.62,3.27,Two reads agree
+12/09/2026,15:00,Liverpool,Fulham,0,0,D,1.5,4.58,5.74,Two reads agree
+12/09/2026,17:30,Tottenham,Everton,0,0,D,1.98,3.63,3.59,Two reads agree
+12/09/2026,20:00,Sunderland,Arsenal,0,2,A,5.89,3.72,1.62,Two reads agree
+13/09/2026,14:00,Coventry,Brighton,0,5,A,3.71,3.78,1.91,Two reads agree
+13/09/2026,16:30,Man United,Man City,0,1,A,2.95,3.76,2.2,Two reads agree
+14/09/2026,20:00,Leeds,Newcastle,4,1,H,2.3,3.46,2.98,Two reads agree
+18/09/2026,20:00,Brentford,Chelsea,3,0,H,2.53,3.63,2.58,Two reads agree
+19/09/2026,12:30,Tottenham,Aston Villa,2,3,A,1.89,3.77,3.81,Two reads agree
+19/09/2026,15:00,Brighton,Arsenal,3,0,H,4.92,3.84,1.68,Two reads agree
+19/09/2026,15:00,Everton,Ipswich,1,0,H,1.74,3.85,4.43,Two reads agree
+19/09/2026,15:00,Newcastle,Hull,2,1,H,1.59,4.29,5.05,Two reads agree
+19/09/2026,17:30,Nott'm Forest,Coventry,0,1,A,1.63,3.93,5.21,Two reads conflicted; settled by a third
+20/09/2026,14:00,Bournemouth,Liverpool,0,1,A,3.11,3.66,2.15,Two reads agree
+20/09/2026,14:00,Leeds,Crystal Palace,0,0,D,1.66,3.95,4.93,Two reads agree
+20/09/2026,14:00,Man City,Sunderland,5,3,H,1.34,5.19,8.5,Two reads agree
+20/09/2026,16:30,Fulham,Man United,1,1,D,3.49,3.74,1.98,Two reads agree
+10/10/2026,12:30,Arsenal,Leeds,2,1,H,1.44,4.44,7.02,Two reads agree
+10/10/2026,15:00,Aston Villa,Brentford,2,2,D,2.52,3.56,2.61,Two reads conflicted; settled by a third
+10/10/2026,15:00,Chelsea,Bournemouth,5,1,H,1.8,3.93,3.95,Two reads agree
+10/10/2026,15:00,Ipswich,Fulham,2,1,H,2.96,3.43,2.33,Two reads agree
+10/10/2026,15:00,Sunderland,Brighton,0,2,A,2.96,3.34,2.33,Two reads agree
+10/10/2026,17:30,Man United,Tottenham,1,1,D,1.68,4.17,4.43,Two reads conflicted; settled by a third
+11/10/2026,14:00,Crystal Palace,Nott'm Forest,3,1,H,2.77,3.34,2.47,Two reads conflicted; settled by a third
+11/10/2026,14:00,Hull,Everton,2,2,D,4.02,3.36,1.95,Two reads agree
+11/10/2026,16:30,Liverpool,Man City,0,3,A,3.36,3.69,2.05,Two reads agree
+12/10/2026,20:00,Coventry,Newcastle,4,1,H,3.54,3.72,1.97,Two reads agree
+17/10/2026,12:30,Everton,Chelsea,0,2,A,2.84,3.54,2.32,Two reads agree
+17/10/2026,15:00,Brentford,Liverpool,1,2,A,2.67,3.58,2.43,Two reads agree
+17/10/2026,15:00,Fulham,Hull,1,0,H,1.62,4.0,5.01,Two reads agree
+17/10/2026,15:00,Man City,Ipswich,3,2,H,1.23,6.72,10.15,Two reads agree
+17/10/2026,17:30,Newcastle,Aston Villa,0,1,A,2.14,3.74,3.05,Two reads agree
+18/10/2026,14:00,Bournemouth,Sunderland,2,0,H,2.05,3.21,3.82,Two reads agree
+18/10/2026,14:00,Brighton,Crystal Palace,5,0,H,1.42,4.83,6.62,Two reads agree
+18/10/2026,14:00,Leeds,Man United,1,1,D,2.49,3.35,2.76,Two reads agree
+18/10/2026,16:30,Nott'm Forest,Arsenal,0,1,A,6.55,4.16,1.49,Two reads agree
+19/10/2026,20:00,Tottenham,Coventry,3,1,H,1.53,4.47,5.43,Two reads agree
+23/10/2026,20:00,Ipswich,Nott'm Forest,1,1,D,3.13,3.41,2.23,Two reads agree
+24/10/2026,12:30,Aston Villa,Man City,2,1,H,4.47,4.5,1.62,Two reads agree
+24/10/2026,15:00,Arsenal,Everton,2,0,H,1.34,4.95,8.21,Two reads conflicted; settled by a third
+24/10/2026,15:00,Coventry,Fulham,0,1,A,3.29,3.59,2.1,Two reads agree
+24/10/2026,17:30,Chelsea,Tottenham,0,2,A,1.86,3.87,3.76,Two reads agree
+25/10/2026,14:00,Crystal Palace,Newcastle,0,2,A,2.55,3.47,2.61,Two reads agree
+25/10/2026,14:00,Hull,Brentford,1,1,D,4.86,4.03,1.64,Two reads agree
+25/10/2026,14:00,Liverpool,Brighton,2,0,H,1.96,3.82,3.45,Two reads agree
+25/10/2026,14:00,Man United,Bournemouth,0,3,A,2.4,3.41,2.8,Two reads agree
+25/10/2026,16:30,Sunderland,Leeds,0,0,D,2.64,3.12,2.77,Two reads agree
+31/10/2026,12:30,Chelsea,Man United,2,0,H,2.16,3.63,3.07,Two reads agree
+31/10/2026,15:00,Bournemouth,Leeds,2,0,H,2.05,3.42,3.56,Two reads agree
+31/10/2026,15:00,Brentford,Nott'm Forest,2,0,H,2.1,3.61,3.26,Two reads conflicted; settled by a third
+31/10/2026,15:00,Coventry,Sunderland,3,1,H,2.94,3.35,2.34,Two reads agree
+31/10/2026,15:00,Hull,Ipswich,2,2,D,2.88,3.38,2.35,Two reads agree
+31/10/2026,15:00,Man City,Brighton,0,1,A,1.68,4.1,4.36,Two reads agree
+31/10/2026,17:30,Tottenham,Crystal Palace,2,0,H,1.63,4.13,4.91,Two reads agree
+31/10/2026,20:00,Aston Villa,Fulham,1,1,D,1.95,3.67,3.61,Two reads agree
+01/11/2026,16:30,Liverpool,Arsenal,0,1,A,2.81,3.53,2.37,Two reads agree
+02/11/2026,20:00,Newcastle,Everton,0,1,A,2.14,3.47,3.25,Two reads agree
+06/11/2026,20:00,Everton,Coventry,3,1,H,1.66,4.01,4.83,Two reads agree
+07/11/2026,12:30,Leeds,Tottenham,1,0,H,2.75,3.33,2.5,Two reads agree
+07/11/2026,15:00,Arsenal,Hull,1,0,H,1.14,8.0,17.72,Two reads agree
+07/11/2026,15:00,Fulham,Newcastle,1,1,D,1.94,3.81,3.56,Two reads agree
+07/11/2026,17:30,Nott'm Forest,Man City,3,1,H,5.02,4.1,1.62,Two reads agree
+08/11/2026,14:00,Brighton,Brentford,2,0,H,1.8,3.85,4.09,Two reads agree
+08/11/2026,14:00,Crystal Palace,Liverpool,1,3,A,5.43,4.52,1.52,Two reads agree
+08/11/2026,14:00,Ipswich,Bournemouth,1,2,A,3.43,3.72,1.99,Two reads agree
+08/11/2026,14:00,Sunderland,Chelsea,1,0,H,3.0,3.43,2.27,Two reads agree
+08/11/2026,16:30,Man United,Aston Villa,4,4,D,1.97,3.95,3.31,Two reads conflicted; settled by a third
+21/11/2026,12:30,Man City,Fulham,1,1,D,1.36,5.3,7.4,Two reads agree
+21/11/2026,15:00,Aston Villa,Sunderland,0,0,D,1.7,3.91,4.6,Two reads agree
+21/11/2026,15:00,Bournemouth,Nott'm Forest,2,0,H,2.04,3.37,3.61,Two reads agree
+21/11/2026,15:00,Chelsea,Leeds,1,4,A,1.95,3.6,3.71,Two reads agree
+21/11/2026,15:00,Coventry,Crystal Palace,3,2,H,2.47,3.48,2.72,Two reads agree
+21/11/2026,15:00,Tottenham,Ipswich,2,0,H,1.47,4.67,6.0,Two reads agree
+21/11/2026,17:30,Newcastle,Arsenal,2,2,D,6.0,4.38,1.51,Two reads agree
+22/11/2026,14:00,Hull,Brighton,2,0,H,6.31,4.47,1.48,Two reads agree
+22/11/2026,16:30,Liverpool,Man United,4,0,H,1.76,4.12,4.01,Two reads agree
+23/11/2026,20:00,Brentford,Everton,4,0,H,2.1,3.43,3.41,Two reads agree
+27/11/2026,20:00,Nott'm Forest,Chelsea,3,2,H,2.4,3.47,2.81,Two reads agree
+28/11/2026,15:00,Leeds,Coventry,3,0,H,1.44,4.42,6.75,Two reads agree
+28/11/2026,15:00,Man United,Brentford,0,4,A,2.24,3.68,2.87,Two reads agree
+28/11/2026,17:30,Ipswich,Aston Villa,2,2,D,3.25,3.66,2.09,Two reads agree
+29/11/2026,12:00,Everton,Liverpool,1,1,D,4.37,3.99,1.71,Two reads agree
+29/11/2026,14:05,Brighton,Newcastle,0,1,A,1.6,4.31,4.91,Two reads agree
+29/11/2026,14:05,Crystal Palace,Hull,2,3,A,1.88,3.66,3.89,Two reads conflicted; settled by a third
+29/11/2026,14:05,Fulham,Bournemouth,1,2,A,2.8,3.36,2.43,Two reads agree
+29/11/2026,14:05,Sunderland,Tottenham,0,2,A,3.73,3.43,2.0,Two reads agree
+29/11/2026,16:30,Arsenal,Man City,2,2,D,2.03,3.71,3.36,Two reads conflicted; settled by a third
+01/12/2026,20:00,Coventry,Ipswich,2,0,H,2.31,3.5,2.92,Two reads agree
+02/12/2026,19:30,Chelsea,Crystal Palace,2,1,H,1.63,4.29,4.65,Two reads agree
+02/12/2026,19:30,Hull,Nott'm Forest,1,1,D,4.31,3.57,1.82,Two reads conflicted; settled by a third
+02/12/2026,19:30,Liverpool,Sunderland,2,1,H,1.31,5.51,8.93,Two reads agree
+02/12/2026,19:30,Man City,Leeds,2,0,H,1.53,4.37,5.58,Two reads agree
+02/12/2026,20:15,Aston Villa,Everton,2,1,H,1.88,3.67,3.9,Two reads agree
+02/12/2026,20:15,Bournemouth,Brighton,0,0,D,2.38,3.45,2.86,Two reads agree
+02/12/2026,20:15,Brentford,Arsenal,1,1,D,3.55,3.57,2.01,Two reads agree
+02/12/2026,20:15,Newcastle,Man United,2,1,H,2.34,3.71,2.75,Two reads agree
+03/12/2026,20:00,Tottenham,Fulham,1,1,D,1.88,3.48,4.15,Two reads agree
+05/12/2026,12:30,Chelsea,Liverpool,3,0,H,3.34,3.8,2.01,Two reads agree
+05/12/2026,15:00,Aston Villa,Crystal Palace,3,3,D,1.57,4.33,5.33,Two reads agree
+05/12/2026,15:00,Bournemouth,Hull,0,2,A,1.34,4.97,8.56,Two reads agree
+05/12/2026,15:00,Leeds,Ipswich,2,1,H,1.42,4.62,7.15,Two reads agree
+05/12/2026,16:35,Man United,Coventry,3,1,H,1.6,4.2,5.05,Two reads agree
+05/12/2026,17:30,Nott'm Forest,Brighton,0,0,D,3.06,3.27,2.34,Two reads agree
+05/12/2026,20:00,Brentford,Man City,1,1,D,3.35,3.87,1.98,Two reads agree
+06/12/2026,14:00,Everton,Fulham,2,2,D,2.23,3.22,3.26,Two reads agree
+06/12/2026,14:00,Newcastle,Sunderland,0,1,A,1.72,3.64,4.87,Two reads agree
+06/12/2026,16:30,Tottenham,Arsenal,1,1,D,3.83,3.54,1.94,Two reads agree
+12/12/2026,15:00,Fulham,Brentford,0,2,A,2.97,3.43,2.3,Two reads agree
+12/12/2026,15:00,Ipswich,Newcastle,0,3,A,3.65,3.5,1.98,Two reads agree
+12/12/2026,15:00,Liverpool,Leeds,0,0,D,1.95,3.68,3.62,Two reads agree
+12/12/2026,17:30,Man City,Chelsea,3,3,D,1.64,4.32,4.58,Two reads agree
+13/12/2026,14:00,Arsenal,Bournemouth,4,1,H,1.59,4.04,5.36,Two reads agree
+13/12/2026,14:00,Brighton,Everton,2,1,H,1.72,3.8,4.62,Two reads agree
+13/12/2026,14:00,Sunderland,Nott'm Forest,2,2,D,3.79,3.11,2.1,Two reads conflicted; settled by a third
+13/12/2026,16:30,Coventry,Aston Villa,0,6,A,3.73,3.58,1.95,Two reads conflicted; settled by a third
+13/12/2026,19:00,Crystal Palace,Man United,2,1,H,3.03,3.67,2.18,Two reads agree
+14/12/2026,20:00,Hull,Tottenham,2,0,H,4.47,3.6,1.79,Two reads agree
+19/12/2026,12:30,Brentford,Newcastle,1,4,A,1.98,3.69,3.52,Two reads agree
+19/12/2026,15:00,Bournemouth,Coventry,1,1,D,1.39,5.01,7.06,Two reads agree
+19/12/2026,15:00,Leeds,Fulham,3,0,H,1.87,3.28,4.43,Two reads agree
+19/12/2026,15:00,Man City,Hull,2,1,H,1.2,7.28,11.38,Two reads agree
+19/12/2026,17:30,Liverpool,Tottenham,2,1,H,1.81,4.01,3.86,Two reads agree
+20/12/2026,14:00,Brighton,Ipswich,4,0,H,1.28,5.82,9.34,Two reads agree
+20/12/2026,14:00,Nott'm Forest,Everton,2,1,H,2.36,3.2,3.1,Two reads agree
+20/12/2026,14:00,Sunderland,Crystal Palace,2,2,D,2.56,3.07,2.9,Two reads agree
+20/12/2026,16:30,Arsenal,Man United,3,2,H,1.39,5.33,6.59,Two reads agree
+21/12/2026,20:00,Chelsea,Aston Villa,0,2,A,2.01,3.71,3.4,Two reads agree
